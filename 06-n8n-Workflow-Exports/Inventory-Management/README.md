@@ -379,3 +379,15 @@ The APEXECOM Inventory Intelligence solution combines inventory monitoring, auto
 By integrating Supabase, n8n, Gmail, AI analysis, and the Lovable dashboard, it provides the Operations Manager with a more organized way to monitor inventory, anticipate stock risks, and review replenishment decisions.
 
 Its central objective is to move inventory management from reactive stock monitoring towards proactive, data-driven inventory decision-making.
+
+---
+
+## n8n Workflow JSON Downloads
+
+The following files contain the n8n workflow exports for the Inventory Management automation module.
+
+1. [Download Low Stock Inventory Workflow](../../06-n8n-Workflow-Exports/Inventory-Management/Inventory%20%E2%80%93%20LowStock_SB.json)
+
+2. [Download Procurement Approval Workflow](../../06-n8n-Workflow-Exports/Inventory-Management/Procurement%20Approval.json)
+
+3. [Download Stockout Risk Detection Workflow](../../06-n8n-Workflow-Exports/Inventory-Management/Stockout%20Risk_SB.json)
