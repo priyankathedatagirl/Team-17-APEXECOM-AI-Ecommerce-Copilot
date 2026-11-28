@@ -142,8 +142,13 @@ It combines automation with manager oversight to make customer support more orga
 
 ### Workflow Screenshot
 
-![Customer Query Automation Workflow](./Customer-Query-Automation-Workflow.png)
+![Customer Query Automation Workflow](../../07-Screenshots-and-Testing/Customer-Query-Automation-Workflow.png)
 
 ### Workflow JSON Export
 
-[Download Customer Query Automation JSON](./Customer-Query-Automation.json)
+[Download Customer Query Automation JSON](../../06-n8n-Workflow-Exports/Customer-Queries/Customer-Query-Automation.json)
+
+
+
+
+
