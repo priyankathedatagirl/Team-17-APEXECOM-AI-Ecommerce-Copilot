@@ -1,0 +1,525 @@
+{
+  "name": "Return Pattern Analyzer",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "clear",
+        "documentId": {
+          "__rl": true,
+          "value": "1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE",
+          "mode": "list",
+          "cachedResultName": "DataSet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1432248103,
+          "mode": "list",
+          "cachedResultName": "AI_Report",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit#gid=1432248103"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        240
+      ],
+      "id": "d58be8ec-a42e-4480-a94c-903a19ee7f10",
+      "name": "AI_Report Clear",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vmJlfZf4ebWxIalr",
+          "name": "Google Sheets account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "clear",
+        "documentId": {
+          "__rl": true,
+          "value": "1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE",
+          "mode": "list",
+          "cachedResultName": "DataSet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 108000588,
+          "mode": "list",
+          "cachedResultName": "Insights",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit#gid=108000588"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "9c583731-8d37-42cc-ae58-aa6d2395b9f7",
+      "name": "Insights Clear sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vmJlfZf4ebWxIalr",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE",
+          "mode": "list",
+          "cachedResultName": "DataSet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 108000588,
+          "mode": "list",
+          "cachedResultName": "Insights",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit#gid=108000588"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Metric": "={{ $json.Metric }}",
+            "Category": "={{ $json.Category }}",
+            "Count": "={{ $json.Count }}",
+            "Percentage": "={{ $json.Percentage }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Metric",
+              "displayName": "Metric",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Count",
+              "displayName": "Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Percentage",
+              "displayName": "Percentage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1312,
+        0
+      ],
+      "id": "3fca6666-35c3-4c99-98cc-0c35b356d07c",
+      "name": "Insights",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vmJlfZf4ebWxIalr",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE",
+          "mode": "list",
+          "cachedResultName": "DataSet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1432248103,
+          "mode": "list",
+          "cachedResultName": "AI_Report",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit#gid=1432248103"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Report": "={{ $json.content.parts[0].text }}"
+          },
+          "matchingColumns": [
+            "Report"
+          ],
+          "schema": [
+            {
+              "id": "Report",
+              "displayName": "Report",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1312,
+        176
+      ],
+      "id": "fec96c0b-5333-490a-9be0-68e3e104274a",
+      "name": "AI_Report",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vmJlfZf4ebWxIalr",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst rows = $input.all().map(item => item.json);\n\nconst reasonCounts = {};\nconst productCounts = {};\n\nfor (const row of rows) {\n  const reason = row.recorded_reason || \"Unknown\";\n  const product = row.product_name || \"Unknown\";\n\n  reasonCounts[reason] = (reasonCounts[reason] || 0) + 1;\n  productCounts[product] = (productCounts[product] || 0) + 1;\n}\n\nconst totalReturns = rows.length;\n\nreturn [\n  {\n    json: {\n      total_returns: totalReturns,\n      returns_by_reason: Object.entries(reasonCounts).map(\n        ([reason, count]) => ({\n          reason,\n          count,\n          percentage: Number(\n            ((count / totalReturns) * 100).toFixed(2)\n          )\n        })\n      ),\n      returns_by_product: Object.entries(productCounts)\n        .map(([product, count]) => ({ product, count }))\n        .sort((a, b) => b.count - a.count)\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        0
+      ],
+      "id": "3cd1fb2b-64dd-4bfb-90d5-743a7ece1d34",
+      "name": "Calculate Return Statistics"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst summary = $input.first().json;\n\nconst totalReturns = summary.total_returns ?? 0;\nconst outputRows = [];\n\n// Add the overall return count\noutputRows.push({\n  json: {\n    Metric: \"Total returns\",\n    Category: \"All returns\",\n    Count: totalReturns,\n    Percentage: 100\n  }\n});\n\n// Add return statistics by reason\nfor (const item of summary.returns_by_reason ?? []) {\n  outputRows.push({\n    json: {\n      Metric: \"Returns by reason\",\n      Category: item.reason,\n      Count: item.count,\n      Percentage: item.percentage\n    }\n  });\n}\n\n// Add return statistics by product\nfor (const item of summary.returns_by_product ?? []) {\n  outputRows.push({\n    json: {\n      Metric: \"Returns by product\",\n      Category: item.product,\n      Count: item.count,\n      Percentage: Number(\n        ((item.count / totalReturns) * 100).toFixed(2)\n      )\n    }\n  });\n}\n\nreturn outputRows;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        0
+      ],
+      "id": "e69d89ee-43e5-4e3c-9dac-21f8dea00afd",
+      "name": "Format Return Statistics"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "returns",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        640,
+        192
+      ],
+      "id": "01c6fd39-2b9a-4bc1-8f7b-8364a98387b2",
+      "name": "Combine Return Records"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an e-commerce returns analyst for the fictional\nbusiness StyleKart.\n\nAnalyse the return records provided below.\n\nYour tasks:\n1. Group customer comments into consistent return-reason\n   categories, such as sizing/fit, damaged packaging,\n   product quality, delivery delay, missing/wrong item,\n   colour mismatch, and product expectation.\n2. Identify recurring patterns across products.\n3. For each pattern, mention the affected product(s) and\n   summarise the supporting customer comments.\n4. Recommend practical actions the business could consider.\n5. Distinguish observed evidence from possible explanations.\n   Do not claim a pattern proves a cause.\n6. Do not invent counts or percentages. Treat the recorded\n   reason as an existing label and independently assess\n   the customer comment.\n7. State when evidence is limited.\n\nReturn a readable report with these sections:\n- Overall summary\n- Return reason themes\n- Product-level patterns\n- Recommended actions\n- Limitations\n\nReturn records:\n{{ JSON.stringify($json.returns) }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        800,
+        176
+      ],
+      "id": "4038488d-df7f-4203-98e5-a1fd97e263bb",
+      "name": "Analyze Return Patterns with AI",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "277eb279-ea3f-4a71-8068-c385b9e1149b",
+              "name": "return_id",
+              "value": "={{ $json.Return_ID }}",
+              "type": "string"
+            },
+            {
+              "id": "674e13ea-6265-476a-b160-e3bf798ea243",
+              "name": "product_name",
+              "value": "={{ $json.Product_Name }}",
+              "type": "string"
+            },
+            {
+              "id": "d5981935-0d0f-4bb8-8eaf-3d53ec079022",
+              "name": "recorded_reason",
+              "value": "={{ $json.Recorded_Return_Reason }}",
+              "type": "string"
+            },
+            {
+              "id": "157d092c-c11e-4a11-bf5a-90ed944ce553",
+              "name": "customer_comment",
+              "value": "={{ $json.Customer_Comment }}",
+              "type": "string"
+            },
+            {
+              "id": "7083f4df-ac82-4efe-b02e-dddd32779104",
+              "name": "return_date",
+              "value": "={{ $json.Return_Date }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        96
+      ],
+      "id": "4863fb1c-6d7b-4158-a9c1-97c83d03b426",
+      "name": "Prepare Return Data"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1d7glU5ZIww_gMj7cTwYqGL6vD0bZph_wFWbWJ3dq_e0",
+          "mode": "list",
+          "cachedResultName": "Style Kart Returns Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d7glU5ZIww_gMj7cTwYqGL6vD0bZph_wFWbWJ3dq_e0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 882189872,
+          "mode": "list",
+          "cachedResultName": "Returns",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1d7glU5ZIww_gMj7cTwYqGL6vD0bZph_wFWbWJ3dq_e0/edit#gid=882189872"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        160,
+        -192
+      ],
+      "id": "ce20bd14-5114-4fda-9636-6ff872037451",
+      "name": "Retrieve Return Records from Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vmJlfZf4ebWxIalr",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        96
+      ],
+      "id": "d3e016f3-0d40-411b-a1e7-5ce22fcc6d11",
+      "name": "Run Return Analysis on Demand"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "fykqxkrrtcfwzlkrfwhy",
+        "tableId": "Returns_Analysis"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        240,
+        96
+      ],
+      "id": "68c1703d-03b8-4302-8808-cb6f8a10ac00",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "dLHrBGuLWgj9FERW",
+          "name": "Supabase account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Insights Clear sheet": {
+      "main": [
+        [
+          {
+            "node": "Insights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI_Report Clear": {
+      "main": [
+        [
+          {
+            "node": "AI_Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Return Statistics": {
+      "main": [
+        [
+          {
+            "node": "Format Return Statistics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Return Statistics": {
+      "main": [
+        [
+          {
+            "node": "Insights Clear sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Return Records": {
+      "main": [
+        [
+          {
+            "node": "Analyze Return Patterns with AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Return Patterns with AI": {
+      "main": [
+        [
+          {
+            "node": "AI_Report Clear",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Return Data": {
+      "main": [
+        [
+          {
+            "node": "Calculate Return Statistics",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Combine Return Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Return Records from Google Sheets": {
+      "main": [
+        []
+      ]
+    },
+    "Run Return Analysis on Demand": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Prepare Return Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9bb949ed-6219-4c35-9db3-22242d5acb6c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "44a5cec86c542a65dc09134d18c7932c1921b186cc125a80a2f6b66676fd0da5"
+  },
+  "nodeGroups": [],
+  "id": "JsJyOZf743sWohyL",
+  "tags": []
+}
