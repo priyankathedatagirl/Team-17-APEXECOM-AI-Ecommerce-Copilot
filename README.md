@@ -29,7 +29,6 @@ How can an AI-powered E-Commerce Co-Pilot analyse business data, discover and pr
 
 Analyse business data → Discover AI opportunities → Get recommendations → Implement and automate → Monitor impact.
 
-![APEXECOM – E-Commerce AI Automation Copilot](07-Screenshots-and-Testing/E-commerce%20AI%20Automation%20Copilot.jpeg)
 ---
 
 # 03. Business Context and Problem Analysis
