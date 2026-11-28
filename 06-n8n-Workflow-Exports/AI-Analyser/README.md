@@ -1,41 +1,359 @@
-# AI Analyser – Central Dashboard Analysis
+# AI Analyser – Business Intelligence & AI Opportunity Identification
 
-## Overview
+## 1. Overview
 
-The AI Analyser is a key functionality of the APEXECOM AI E-Commerce Copilot. It analyses business data and helps present meaningful insights through the central dashboard.
+The AI Analyser is a core capability of the APEX E-Commerce AI Copilot. Its purpose is to analyse business data across multiple operational areas and identify where AI and automation could improve business operations.
 
-Unlike the four individual business automation use cases, the AI Analyser focuses on bringing data analysis and AI-generated insights into the dashboard experience.
+E-commerce businesses generate data across customer queries, inventory, sales, returns, and customer feedback. However, reviewing these datasets separately makes it difficult for business owners to identify recurring issues, operational inefficiencies, and opportunities for improvement.
 
-## Purpose
+The AI Analyser brings this information together, processes it through an n8n workflow, and uses Gemini AI to identify potential automation opportunities.
 
-- Analyse business data using AI-powered processing.
-- Generate meaningful insights from the available data.
-- Help users understand important patterns and issues.
-- Present analysis results through the central dashboard.
+The resulting insights are structured and displayed on the APEX AI Copilot dashboard, helping vendors understand which business areas may benefit most from automation.
 
-## Workflow Documentation
+## 2. Business Problem
 
-This section will contain:
+Retail and e-commerce businesses manage several operational activities simultaneously:
 
-- n8n workflow exports (JSON)
-- Workflow architecture and execution steps
-- AI analysis and processing details
-- Input and output data structure
-- Screenshots of workflow executions
-- Dashboard screenshots showing analysis results
+- Responding to customer enquiries.
+- Monitoring inventory and stock availability.
+- Tracking sales performance.
+- Managing product returns.
+- Reviewing customer feedback and complaints.
 
-## Technology Stack
+Information from these activities may be stored across separate datasets and systems.
 
-- **n8n:** Workflow automation and orchestration
-- **OpenAI:** AI-powered analysis
-- **Supabase:** Database integration
-- **Google Sheets:** Data input and processing, where configured
-- **Lovable:** Dashboard interface
+Business owners may find it difficult to manually identify patterns across all these areas, understand which problems occur repeatedly, and determine where automation could provide the greatest value.
 
-## Project Evidence
+The AI Analyser addresses this problem by consolidating available business data and using AI to identify potential opportunities based on the patterns found in that data.
 
-Workflow JSON files, screenshots, and detailed implementation documentation will be added here.
+## 3. Objectives
 
-## Notes
+The main objectives of the AI Analyser are:
 
-This documentation describes the AI Analyser as a separate project functionality. Detailed implementation steps and outputs will be documented using the actual workflow exports and project screenshots.
+1. Retrieve business data from multiple operational sources.
+2. Consolidate data from different business functions.
+3. Analyse business patterns using Gemini AI.
+4. Identify potential AI and automation opportunities.
+5. Provide supporting metrics and evidence for each opportunity.
+6. Assign a priority level to help vendors understand which opportunities need attention.
+7. Present the results through a centralized dashboard.
+8. Help vendors make informed decisions about which automation solutions to explore.
+
+## 4. Business Data Sources
+
+The Main Analysis_Supabase workflow retrieves information from five Supabase data sources.
+
+| Data source | Purpose |
+|---|---|
+| Customer Queries | Identify recurring customer enquiries and repetitive support activities. |
+| Inventory | Identify products with low stock and potential stockout risks. |
+| Sales History | Provide sales-related information for business analysis. |
+| Customer Feedback | Identify negative sentiment and recurring customer complaints. |
+| Returns | Identify common return reasons and possible product-related issues. |
+
+The workflow combines these datasets before sending the consolidated business information for AI analysis.
+
+## 5. Workflow Architecture
+
+The AI Analyser is orchestrated through n8n. The workflow is named **Main Analysis_Supabase**.
+
+### Step 1: Workflow Trigger
+
+The workflow can be initiated through a webhook or manual execution.
+
+This allows the analysis process to be started through the configured application flow or directly during testing and execution.
+
+### Step 2: Retrieve Business Data from Supabase
+
+The workflow retrieves records from five business data sources:
+
+- Customer Queries
+- Inventory
+- Sales History
+- Customer Feedback
+- Returns
+
+These datasets provide information from different operational areas of the e-commerce business.
+
+### Step 3: Merge Data
+
+The Merge node combines the retrieved information from the five sources.
+
+This creates a consolidated dataset that can be prepared for broader business analysis rather than analysing each business function in isolation.
+
+### Step 4: Prepare Business Data
+
+The **Prepare Business Data** node formats and prepares the consolidated information for AI processing.
+
+This step organizes the business data into a suitable input for the AI analysis stage.
+
+### Step 5: AI-Powered Business Analysis
+
+The prepared business data is sent to **Gemini AI**.
+
+Gemini analyses the available business information and identifies potential areas where AI and automation could help.
+
+The analysis focuses on identifying business patterns, recurring problems, possible operational inefficiencies, and relevant automation opportunities.
+
+### Step 6: Parse AI Opportunity Output
+
+The **Parse AI Opportunity Output** node processes the response generated by Gemini AI.
+
+This step prepares the AI-generated information for the next stage of the workflow.
+
+### Step 7: Prepare Dashboard Data
+
+The **Prepare Dashboard Data** node structures the final opportunity information for dashboard consumption.
+
+The prepared results are then available for presentation through the APEX AI Copilot dashboard.
+
+## 6. Dashboard – Top AI Opportunities
+
+The dashboard presents the opportunities identified through the AI analysis.
+
+Each opportunity card contains:
+
+- **Business Category:** The operational area associated with the opportunity.
+- **Suggested Opportunity:** The potential automation or improvement identified by AI.
+- **Supporting Metric:** A numerical indicator that helps explain the opportunity.
+- **Evidence:** Supporting information from the available business records.
+- **Priority:** The assigned priority level.
+- **Expected Business Impact:** The potential operational benefit.
+- **Set Up Automation:** An option to explore setting up the suggested automation.
+- **Explore Details:** An option to examine the opportunity further.
+
+This approach helps vendors understand not only what could be automated, but also why the opportunity has been identified.
+
+## 7. Opportunities Identified
+
+The supplied dashboard documentation illustrates four AI-generated opportunities.
+
+### 7.1 Automate Order Status Tracking Inquiries
+
+**Business Category:** Customer Queries
+
+**Priority:** High Priority
+
+**Supporting Evidence:**
+
+- 45% of customer queries are related to order status.
+- The dashboard identifies 9 out of 20 customer queries as related to order tracking and status updates.
+
+**Expected Business Impact:**
+
+Reduces the manual workload for customer support agents who repeatedly handle order status enquiries.
+
+**Automation Opportunity:**
+
+Order tracking enquiries are a suitable area to explore for automated responses and customer status updates.
+
+### 7.2 Automated Stockout Risk Detection
+
+**Business Category:** Inventory
+
+**Priority:** High Priority
+
+**Supporting Evidence:**
+
+The dashboard reports 2.57 days as the lowest calculated stock coverage among high-risk items. It also indicates that several products have low stock and require replenishment monitoring.
+
+**Expected Business Impact:**
+
+Helps prevent potential lost sales caused by stockouts of important products.
+
+**Automation Opportunity:**
+
+Inventory monitoring and stock-risk alerts can be explored to help vendors identify products that may require replenishment.
+
+### 7.3 Recurring Return Reason Analysis
+
+**Business Category:** Returns
+
+**Priority:** Medium Priority
+
+**Supporting Evidence:**
+
+- 25% of return records cite product quality as the reason.
+- The dashboard identifies 5 out of 20 supplied return records as having product quality as the dominant reason.
+
+**Expected Business Impact:**
+
+Identifies specific product-related issues that may help inform future quality-control measures.
+
+**Automation Opportunity:**
+
+Recurring return reasons can be monitored and analysed to identify patterns that require further investigation.
+
+### 7.4 Negative Sentiment & Complaint Clustering
+
+**Business Category:** Customer Feedback
+
+**Priority:** Medium Priority
+
+**Supporting Evidence:**
+
+- 35% of feedback records are classified as negative sentiment.
+- The dashboard identifies 7 out of 20 customer reviews as indicating negative customer sentiment.
+
+**Expected Business Impact:**
+
+Helps capture emerging customer dissatisfaction patterns before they affect overall customer ratings.
+
+**Automation Opportunity:**
+
+Customer feedback can be analysed and grouped into recurring complaint themes so that vendors can identify areas requiring attention.
+
+## 8. End-to-End Data Flow
+
+The overall processing sequence is:
+
+1. Trigger the Main Analysis_Supabase workflow.
+2. Retrieve Customer Query data from Supabase.
+3. Retrieve Inventory data from Supabase.
+4. Retrieve Sales History data from Supabase.
+5. Retrieve Customer Feedback data from Supabase.
+6. Retrieve Returns data from Supabase.
+7. Merge the retrieved business datasets.
+8. Prepare the consolidated business data.
+9. Send the prepared information to Gemini AI.
+10. Parse the AI-generated opportunity output.
+11. Prepare the final dashboard data.
+12. Display the identified opportunities on the APEX AI Copilot dashboard.
+
+## 9. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Lovable | User interface and APEX AI Copilot dashboard. |
+| Supabase | Business data storage and retrieval. |
+| n8n | Workflow orchestration, data processing, and integration. |
+| Gemini AI | Business data analysis and AI opportunity identification. |
+
+## 10. Business Value
+
+The AI Analyser provides the following potential business benefits:
+
+- **Business-specific insights:** Identifies opportunities based on the vendor's available operational data.
+- **Evidence-backed recommendations:** Displays supporting metrics and evidence alongside suggested opportunities.
+- **Prioritization:** Helps vendors understand which opportunities have been assigned higher priority.
+- **Cross-functional analysis:** Brings information from five different business functions into one analysis process.
+- **Better decision-making:** Helps vendors decide which automation solutions they may want to explore.
+- **Operational visibility:** Presents identified opportunities through a centralized dashboard.
+
+## 11. Relationship with Other APEXECOM Modules
+
+The AI Analyser is a separate capability from the four individual business automation use cases.
+
+It analyses information across the business functions and identifies potential opportunities. The individual automation workflows address specific operational activities.
+
+### AI Analyser
+
+- Consolidates data from five business areas.
+- Uses Gemini AI to identify potential automation opportunities.
+- Produces structured opportunity information.
+- Presents the results on the central dashboard.
+
+### Individual Business Automation Modules
+
+These address specific operational requirements:
+
+1. Customer Queries
+2. Inventory Management
+3. Returns Management
+4. Customer Feedback Analysis
+
+The AI Analyser helps vendors identify where automation may be useful, while the individual modules focus on the corresponding business processes.
+
+## 12. Separate Feature: Demo Simulation – Opportunity Discovery
+
+The project also includes a prospect-facing Demo Simulation. This is related to opportunity discovery, but it is a separate workflow from the Main Analysis_Supabase workflow.
+
+### Purpose
+
+The Demo Simulation allows prospective customers to experience how AI can identify automation opportunities using sample business data, without requiring a full subscription or vendor account setup.
+
+### User Journey
+
+1. A prospective customer submits the Enquiry Form on the APEX website.
+2. The prospect receives an automated welcome email.
+3. The email contains a unique link to the Demo Simulation.
+4. The prospect opens the link.
+5. A simulated environment demonstrates AI analysis of sample business data.
+6. The identified opportunities are returned and displayed to the prospect.
+
+### Demo Simulation – n8n Workflow Logic
+
+**Step 1: Webhook Trigger**
+
+A webhook is activated when the prospect clicks the link in the welcome email.
+
+**Step 2: Cache Lookup**
+
+The workflow checks whether the user has already run the simulation.
+
+If cached results exist, the workflow returns the saved data through the Respond Cached node.
+
+This helps reduce repeated AI processing, API costs, and execution time.
+
+**Step 3: Analyse Sample Business Data**
+
+If no cached result exists, the workflow loads the Test Scenario Data, formats it, and sends it to the Groq Chat Model to generate realistic business opportunities.
+
+**Step 4: Return and Cache Results**
+
+The parsed AI output is prepared into a summary and returned to the webhook so that it can be displayed on the prospect's screen.
+
+The result is also saved to the cache for future visits.
+
+### Difference Between the Two Analysis Experiences
+
+| Main AI Analyser | Demo Simulation |
+|---|---|
+| Designed for the main vendor dashboard experience. | Designed for prospective customers. |
+| Retrieves business data from five Supabase sources. | Uses Test Scenario Data. |
+| Uses Gemini AI. | Uses a Groq Chat Model. |
+| Identifies opportunities from the available business datasets. | Demonstrates opportunity discovery using sample data. |
+| Prepares results for the central dashboard. | Returns results to the simulation interface and caches them. |
+
+## 13. Evidence and Project Screenshots
+
+The following evidence should be maintained in this folder:
+
+1. Main Analysis_Supabase n8n workflow screenshot.
+2. Top AI Opportunities dashboard screenshot.
+3. Screenshots showing the identified opportunity cards.
+4. Demo Simulation n8n workflow screenshot.
+5. Demo Simulation interface screenshot.
+6. Relevant workflow JSON exports.
+
+The supplied AI Opportunity Identification document includes:
+
+- **Page 2:** Top AI Opportunities dashboard screenshot showing the four opportunity cards.
+- **Page 4:** Main Analysis_Supabase n8n workflow screenshot and technology stack.
+
+The supplied Detailed Use Case Workflows document includes:
+
+- **Page 1:** Customer Query Automation workflow and dashboard experience.
+- **Page 2:** Demo Simulation workflow and its processing sequence.
+
+## 14. Implementation Notes and Scope
+
+The opportunity metrics and descriptions in this documentation reflect the dashboard screenshot supplied for the AI Opportunity Identification use case.
+
+The figures shown are based on the supplied dashboard example, including its 20-record references. They should not be interpreted as independently validated business performance results or guaranteed outcomes.
+
+The detailed configuration of individual n8n nodes, AI prompts, and parsing logic has not yet been documented in the supplied AI Opportunity Identification document.
+
+Those implementation details can be added when the corresponding workflow exports and configuration evidence are available.
+
+The AI Analyser identifies potential opportunities and supports business decision-making. An identified opportunity should not automatically be treated as a completed or activated automation.
+
+---
+
+## Conclusion
+
+The AI Analyser adds an intelligence layer to the APEX E-Commerce AI Copilot.
+
+Instead of requiring vendors to manually examine different operational datasets and decide where automation might help, the workflow consolidates business information, uses AI to identify potential opportunities, and presents structured recommendations with supporting evidence and priority levels.
+
+It helps connect business data with practical automation opportunities and gives vendors a centralized starting point for exploring how AI can improve their operations.
