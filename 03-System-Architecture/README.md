@@ -26,3 +26,6 @@ It explains the system components, technology stack, integrations, and data flow
 
 To demonstrate how frontend applications, databases, AI services, and workflow automation work together to support e-commerce business operations.
 
+# APEXECOM Platform Architecture
+
+![APEXECOM Platform Architecture](../07-Screenshots-and-Testing/APEXECOM-Platform-Architecture.png)
