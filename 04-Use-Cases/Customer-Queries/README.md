@@ -136,3 +136,14 @@ Detailed node configurations, prompts, and exact input/output schemas can be add
 Customer Query Automation helps e-commerce businesses manage customer enquiries through AI-powered classification, automated responses, and human-assisted escalation.
 
 It combines automation with manager oversight to make customer support more organized and efficient.
+
+---
+## n8n Workflow Evidence
+
+### Workflow Screenshot
+
+![Customer Query Automation Workflow](./Customer-Query-Automation-Workflow.png)
+
+### Workflow JSON Export
+
+[Download Customer Query Automation JSON](./Customer-Query-Automation.json)
