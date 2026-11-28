@@ -36,4 +36,6 @@ Analyse Business Data → Discover Opportunities → Generate Recommendations �
 
 Explore the main repository README for the overall project introduction and application links.
 
-![APEXECOM – E-Commerce AI Automation Copilot](07-Screenshots-and-Testing/E-commerce%20AI%20Automation%20Copilot.jpeg)
+## Project Infographic
+
+![APEXECOM - E-Commerce AI Automation Copilot](../07-Screenshots-and-Testing/E-commerce%20AI%20Automation%20Copilot.jpeg)
