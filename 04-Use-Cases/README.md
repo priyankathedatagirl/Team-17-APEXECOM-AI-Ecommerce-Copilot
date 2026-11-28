@@ -22,6 +22,13 @@ Using AI to analyse customer feedback, classify sentiment, identify key issues, 
 
 Each use case has its own business problem, automation workflow, inputs, outputs, and expected business value.
 
+
+## Project Visual – Our Four Use Cases
+
+![APEXECOM - Our Four Use Cases](../../07-Screenshots-and-Testing/Our%20Four%20Use%20Cases.png)
+
+
+
 The individual folders contain the documentation for each solution.
 
 ## Workflow Screenshot
