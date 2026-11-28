@@ -17,19 +17,19 @@ By combining AI-assisted analysis, automated workflows, application interfaces, 
 
 # 02. Original Problem Statement
 
-**Business Problem:**
+Small e-commerce businesses face four key operational concerns: high volumes of repetitive customer queries, stockouts and low inventory visibility, frequent return and refund requests, and large volumes of customer reviews and complaints that are difficult to analyse.
 
-Small e-commerce businesses face multiple operational challenges while managing customer interactions, inventory, returns, and customer feedback.
+These challenges create moving parts across business operations and can affect customer experience and business growth. Businesses need a way to understand their data, identify operational issues, prioritise the right AI automation opportunities, and turn recommendations into actionable workflows.
 
-These activities often involve repetitive manual work, fragmented information, and separate processes. As business operations grow, managing these activities efficiently becomes increasingly difficult.
+**Central Problem Statement**
 
-Businesses need a more organised way to handle routine operational tasks, identify important issues, and improve visibility into their processes.
+How can an AI-powered E-Commerce Co-Pilot analyse business data, discover and prioritise valuable automation opportunities, explain the expected business impact, and help businesses implement and monitor suitable AI-powered workflows?
 
-**The central problem addressed by APEXECOM is:**
+**Project Approach**
 
-How can AI and workflow automation be used to simplify important e-commerce operations, reduce repetitive manual effort, and support better business decision-making?
+Analyse business data → Discover AI opportunities → Get recommendations → Implement and automate → Monitor impact.
 
-> The original project problem statement and its source image should be added here as evidence.
+![APEXECOM Original Project Problem Statement and Solution Infographic](apexecom-original-project-infographic.jpeg)
 
 ---
 
