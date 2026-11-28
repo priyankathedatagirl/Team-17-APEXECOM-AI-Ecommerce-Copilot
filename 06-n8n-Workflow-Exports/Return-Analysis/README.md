@@ -284,6 +284,18 @@ The documented workflow uses a manual trigger or Lovable webhook, Supabase data 
 
 Detailed node configurations, statistical formulas, JavaScript logic, Gemini prompts, and database field mappings can be documented separately using the actual n8n JSON export.
 
+---
+
+## 13. n8n Workflow JSON Downloads
+
+The following JSON files contain the n8n workflow exports supporting the Returns Pattern Analysis implementation.
+
+1. [Download Return Pattern Analyzer Workflow](../../06-n8n-Workflow-Exports/Return-Analysis/Return%20Pattern%20Analyzer.json)
+
+2. [Download Return Pattern Supabase Workflow](../../06-n8n-Workflow-Exports/Return-Analysis/Return%20Pattern_Supabase.json)
+
+3. [Download Returns Workflow – 2 November 2026](../../06-n8n-Workflow-Exports/Return-Analysis/Returns_2.11.26.json)
+
 ## Conclusion
 
 Returns Pattern Analysis helps e-commerce vendors move beyond reviewing individual return requests towards understanding recurring return patterns.
