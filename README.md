@@ -29,6 +29,11 @@ How can an AI-powered E-Commerce Co-Pilot analyse business data, discover and pr
 
 Analyse business data → Discover AI opportunities → Get recommendations → Implement and automate → Monitor impact.
 
+**Project Documentation**
+
+📄 [Read the APEXECOM Problem Statement](01-Project-Overview/Problem-Statement.md)
+
+Explore the complete [Project Overview](01-Project-Overview/README.md).
 ---
 
 # 03. Business Context and Problem Analysis
