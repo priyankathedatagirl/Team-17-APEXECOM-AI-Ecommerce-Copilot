@@ -24,3 +24,7 @@ Each use case has its own business problem, automation workflow, inputs, outputs
 
 The individual folders contain the documentation for each solution.
 
+## Workflow Screenshot
+
+![Customer Feedback Analysis](../../07-Screenshots-and-Testing/Customer%20Feedback%20analysis.png)
+
