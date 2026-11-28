@@ -1,0 +1,215 @@
+{
+  "name": "Inventory – LowStock_SB",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        240
+      ],
+      "id": "1c465f02-e860-4632-ace7-331f9f15ca0f",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const uniqueProducts = new Map();\n\nfor (const item of items) {\n  const stock = Number(item.json.current_stock);\n  const reorderLevel = Number(item.json.reorder_level);\n\n  if (\n    item.json.current_stock === \"\" ||\n    item.json.current_stock == null ||\n    item.json.reorder_level === \"\" ||\n    item.json.reorder_level == null ||\n    !Number.isFinite(stock) ||\n    !Number.isFinite(reorderLevel) ||\n    stock > reorderLevel\n  ) {\n    continue;\n  }\n\n  const productId = item.json.product_id;\n\n  if (!uniqueProducts.has(productId)) {\n    uniqueProducts.set(productId, {\n      ...item.json,\n      alert_status: \"Low Stock\",\n      stock_shortfall: Math.max(0, reorderLevel - stock),\n    });\n  } else if (\n    stock < Number(uniqueProducts.get(productId).current_stock)\n  ) {\n    uniqueProducts.set(productId, {\n      ...item.json,\n      alert_status: \"Low Stock\",\n      stock_shortfall: Math.max(0, reorderLevel - stock),\n    });\n  }\n}\n\nreturn Array.from(uniqueProducts.values()).map(json => ({ json }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        240
+      ],
+      "id": "bb218e49-d95b-48d7-919f-0d59c1b1304f",
+      "name": "Low Stock Check Code"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nconst lines = [\n  \"INVENTORY LOW STOCK ALERT\",\n  \"========================================\",\n  `Total At-Risk Records: ${items.length}`,\n  \"\"\n];\n\nif (items.length === 0) {\n  lines.push(\"No low-stock products detected.\");\n} else {\n  items.forEach((item, index) => {\n    const p = item.json;\n\n    lines.push(\n      `${index + 1}. ${p.product_name || p.product_id || p.sku || \"Unknown Product\"}`,\n      `   Store          : ${p.store_id || \"N/A\"}`,\n      `   Current Stock  : ${p.current_stock ?? \"N/A\"}`,\n      `   Reorder Level  : ${p.reorder_level ?? \"N/A\"}`,\n      `   Stock Shortfall: ${p.stock_shortfall ?? \"N/A\"}`,\n      \"----------------------------------------\"\n    );\n  });\n}\n\nreturn [{\n  json: {\n    subject: `Inventory Low Stock Alert - ${items.length} Records`,\n    at_risk_count: items.length,\n    summary: lines.join(\"\\n\")\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        240
+      ],
+      "id": "6c979cf9-e826-442f-9422-455569e056f8",
+      "name": "Generate Summary"
+    },
+    {
+      "parameters": {
+        "sendTo": "shilpakarajagi14@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.summary }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        240
+      ],
+      "id": "fed96c1c-2a75-419b-994d-244957fc6325",
+      "name": "Send a message",
+      "webhookId": "aa10f3f2-73ca-405f-9802-86dd043711f1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DUGudNmdWOWDm5NR",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "Inventory_workflow",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        224,
+        240
+      ],
+      "id": "14fbc25a-a05a-4df6-98b0-7904796b870a",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "grmov6cL9go7CaRx",
+          "name": "Supabase account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "low_stock_alerts",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "product_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.product_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "product_name",
+              "fieldValue": "={{ $json.product_name }}"
+            },
+            {
+              "fieldId": "current_stock",
+              "fieldValue": "={{ $json.current_stock }}"
+            },
+            {
+              "fieldId": "reorder_level",
+              "fieldValue": "={{ $json.reorder_level }}"
+            },
+            {
+              "fieldId": "alert_status",
+              "fieldValue": "={{ $json.alert_status }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        240
+      ],
+      "id": "aaa68640-53b1-4411-b750-d13933a2838d",
+      "name": "Low stocks",
+      "credentials": {
+        "supabaseApi": {
+          "id": "grmov6cL9go7CaRx",
+          "name": "Supabase account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Low Stock Check Code": {
+      "main": [
+        [
+          {
+            "node": "Low stocks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Summary": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Low Stock Check Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Low stocks": {
+      "main": [
+        [
+          {
+            "node": "Generate Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3f2e0bdd-fac3-4475-8688-602eda8445d5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b7bed4839b1f5da6842256055adec14f88c0d7ca4036a67709eaaaba38d0c5b0"
+  },
+  "nodeGroups": [],
+  "id": "nNXt84RtTF5j9Ixp",
+  "tags": []
+}

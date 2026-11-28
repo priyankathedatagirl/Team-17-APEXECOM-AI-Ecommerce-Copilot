@@ -1,0 +1,559 @@
+{
+  "name": "Stockout Risk_SB",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ccd86356-b054-471e-8f2f-86e81acc6af2",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE",
+          "mode": "list",
+          "cachedResultName": "DataSet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 570575614,
+          "mode": "list",
+          "cachedResultName": "Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lpEXmrVIBAmgxwLu3gRH-hJVReBqzjxSAO8ji26nFLE/edit#gid=570575614"
+        },
+        "options": {}
+      },
+      "id": "105286dc-548c-4da5-a516-37830335ff8c",
+      "name": "Inventory",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        -192
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vmJlfZf4ebWxIalr",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1OVvl6KdrDZIIQ1oLKp9Izg9CHGdDkr-6ikXHAP4s_nE",
+          "mode": "list",
+          "cachedResultName": "Ecommerce_Inventory_Copilot 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OVvl6KdrDZIIQ1oLKp9Izg9CHGdDkr-6ikXHAP4s_nE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1448523196,
+          "mode": "list",
+          "cachedResultName": "Sales History",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OVvl6KdrDZIIQ1oLKp9Izg9CHGdDkr-6ikXHAP4s_nE/edit#gid=1448523196"
+        },
+        "options": {}
+      },
+      "id": "12d3781d-42f2-45ac-be83-05e2f4bd4ad5",
+      "name": "Sales History",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        32,
+        -208
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vmJlfZf4ebWxIalr",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const sales = $input.all();\nconst summary = {};\n\nfor (const item of sales) {\n  const row = item.json;\n  const productId = row.product_id;\n  const storeId = row.store_id;\n\n  if (!productId || !storeId) continue;\n\n  const key = `${productId}__${storeId}`;\n\n  if (!summary[key]) {\n    summary[key] = {\n      product_id: productId,\n      store_id: storeId,\n      total_units_sold: 0\n    };\n  }\n\n  summary[key].total_units_sold += Number(row.units_sold || 0);\n}\n\nreturn Object.values(summary).map(item => ({\n  json: {\n    ...item,\n    avg_daily_sales_30d: Number(\n      (item.total_units_sold / 30).toFixed(2)\n    )\n  }\n}));"
+      },
+      "id": "89f7ff82-c8ea-4977-918b-669250adac8d",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "product_id",
+              "field2": "product_id"
+            },
+            {
+              "field1": "store_id",
+              "field2": "store_id"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1dd2db25-5ea8-4b5f-9a32-38e3ffa640e4",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        848,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const row = item.json;\n\n  const stock = Number(row.current_stock);\n  const dailySales = Number(row.avg_daily_sales_30d);\n\n  const daysRemaining =\n    dailySales > 0 ? stock / dailySales : null;\n\n  let risk = \"Low\";\n\n  if (daysRemaining === null) {\n    risk = \"Unknown\";\n  } else if (daysRemaining <= 3) {\n    risk = \"High\";\n  } else if (daysRemaining <= 7) {\n    risk = \"Medium\";\n  }\n\n  return {\n    json: {\n      ...row,\n      estimated_days_remaining:\n        daysRemaining === null\n          ? \"Cannot calculate\"\n          : Number(daysRemaining.toFixed(2)),\n      stockout_risk: risk\n    }\n  };\n});"
+      },
+      "id": "3fb1067d-e072-4ffc-a324-82c81382d6e7",
+      "name": "Calculate Stock Coverage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "012fecea-ab2e-4d9c-9227-745af197d131",
+              "leftValue": "={{ $json.stockout_risk }}",
+              "rightValue": "High",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "642568a5-c36d-49d2-9229-8b1c42583b60",
+      "name": "Identify Risk",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1248,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const all = $input.all().map(i => i.json);\nconst size = 5;\nconst total = Math.ceil(all.length / size);\nconst out = [];\nfor (let i = 0; i < all.length; i += size) {\n  const products = all.slice(i, i + size);\n  out.push({\n    json: {\n      batch_number: out.length + 1,\n      total_batches: total,\n      products: products\n    }\n  });\n}\nreturn out;"
+      },
+      "id": "e880b0fd-c5df-41e3-b298-25d492bd9153",
+      "name": "Prepare Batches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1392,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batches = $('Prepare Batches').all();\nconst items = $input.all();\n\n// Map each collected result back to its batch by batch_number\nconst byBatch = {};\nitems.forEach(item => {\n  byBatch[item.json.batch_number] = item.json;\n});\n\nconst problems = [];\nconst sections = [];\nlet totalProducts = 0;\n\nbatches.forEach((b, i) => {\n  const products = b.json.products || [];\n  totalProducts += products.length;\n  const ids = products.map(p => p.product_id + '/' + p.store_id);\n  const res = byBatch[b.json.batch_number];\n  const out = res && res.output;\n\n  if (!out) {\n    problems.push('Batch ' + (i + 1) + ' has no AI explanation' + (res && res.error ? ' [' + res.error + ']' : '') + ' (products: ' + ids.join(', ') + ')');\n    return;\n  }\n\n  const missing = products.filter(p => !String(out).includes(String(p.product_id)));\n  if (missing.length > 0) {\n    problems.push('Batch ' + (i + 1) + ' explanation is missing product(s): ' + missing.map(p => p.product_id + '/' + p.store_id).join(', '));\n    return;\n  }\n\n  sections.push('BATCH ' + (i + 1) + ' OF ' + batches.length + ' (' + products.length + ' products)\\n\\n' + out);\n});\n\nif (problems.length > 0) {\n  throw new Error('Email NOT sent. ' + problems.length + ' of ' + batches.length + ' batches incomplete after retries. ' + problems.join(' | ') + '. Re-run the workflow to retry.');\n}\n\nreturn [\n  {\n    json: {\n      subject: 'Stockout Risk Alert - ' + totalProducts + ' High-Risk Products',\n      emailBody:\n        'STOCKOUT RISK ALERT\\n\\n' +\n        'High-risk products identified: ' + totalProducts + '\\n' +\n        'AI-analysed in ' + batches.length + ' batches\\n\\n' +\n        sections.join('\\n\\n------------------------------\\n\\n')\n    }\n  }\n];"
+      },
+      "id": "58e58300-a15e-4b4c-b7c9-14d4530fb625",
+      "name": "Code in JavaScript1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Batch {{ $json.batch_number }} of {{ $json.total_batches }}. Analyze each of the following {{ $json.products.length }} high-risk inventory records separately:\n\n{{ JSON.stringify($json.products, null, 2) }}",
+        "options": {
+          "systemMessage": "You are an inventory risk analyst. You receive a batch of high-risk inventory records as a JSON array. Analyze EVERY record separately and in the same order. Never skip, merge or omit a record.\n\nFor each record write a section in this format:\n\nPRODUCT: <product_id> - <product name>\nStore ID: <store_id>\nCurrent stock: <value>\nAverage daily sales: <value>\nEstimated days remaining: <value>\nReorder level: <value>\nSupplier lead time: <value>\nRisk reason: <one or two sentences>\nRecommended action: <one or two sentences considering reorder level and supplier lead time>\n\nRules:\n- Use only the supplied data. Do not invent values. If a field is missing, write \"Not provided\".\n- Always include the exact product_id of every record.\n- Plain text only, no markdown tables."
+        }
+      },
+      "id": "c99a99a1-2290-4973-a7bf-088224450e8d",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1456,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 15000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "id": "11270ca7-5f5a-4d45-b601-310ba9f6215f",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        192
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "8JUXWknWqqoio7s2",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "batch_number",
+              "value": "={{ $('Loop Over Batches').item.json.batch_number }}",
+              "type": "number"
+            },
+            {
+              "id": "a2",
+              "name": "output",
+              "value": "={{ $json.output || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "error",
+              "value": "={{ $json.error ? String($json.error.message || $json.error) : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fbc8dc42-6acf-449c-be54-78c1e741ac07",
+      "name": "Tag Batch Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2288,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "id": "1317ae54-002e-4193-af38-dbaa2ecce413",
+      "name": "Wait 30 Seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2512,
+        224
+      ],
+      "webhookId": "5fd1b5f6-4afc-470f-a451-5f60265ab1f1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "1324a153-09ca-4889-9d26-d0822638ad43",
+      "name": "Loop Over Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1712,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "fykqxkrrtcfwzlkrfwhy",
+        "tableId": "Inventory_workflow",
+        "limit": 20
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        224,
+        112
+      ],
+      "id": "22645cb3-ae17-44e9-9e43-61c973b9a4a7",
+      "name": "Inventory1",
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "dLHrBGuLWgj9FERW",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "fykqxkrrtcfwzlkrfwhy",
+        "tableId": "sales_history",
+        "limit": 1
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        448,
+        112
+      ],
+      "id": "ac410387-116d-423b-94b1-5f5295bea432",
+      "name": "Sales_history",
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "dLHrBGuLWgj9FERW",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.emailBody }}",
+        "options": {}
+      },
+      "id": "a9402d06-c795-4cfb-8929-a607cb79b5e3",
+      "name": "Send a message",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2064,
+        -112
+      ],
+      "webhookId": "b946fd4f-bcbc-46f3-aaf6-f64071baa3ba",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cempUKG39z5sCelH",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Inventory1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inventory": {
+      "main": [
+        []
+      ]
+    },
+    "Sales History": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Calculate Stock Coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Stock Coverage": {
+      "main": [
+        [
+          {
+            "node": "Identify Risk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Identify Risk": {
+      "main": [
+        [
+          {
+            "node": "Prepare Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Batches": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Tag Batch Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag Batch Result": {
+      "main": [
+        [
+          {
+            "node": "Wait 30 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 30 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Batches": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inventory1": {
+      "main": [
+        [
+          {
+            "node": "Sales_history",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sales_history": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e8db0ff3-228b-4b7a-80f9-1585d1ad11bb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "44a5cec86c542a65dc09134d18c7932c1921b186cc125a80a2f6b66676fd0da5"
+  },
+  "nodeGroups": [],
+  "id": "RztA8rOIrZpKuNOT",
+  "tags": []
+}

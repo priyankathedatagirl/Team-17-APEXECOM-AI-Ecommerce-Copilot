@@ -1,0 +1,60 @@
+{
+  "name": "Procurement Approval",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "procurement-approval",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "29b41efc-ed53-4dce-a03c-edd0fd6dd25d",
+      "name": "Webhook",
+      "webhookId": "5055cc8e-add5-4801-9580-a0512ec7dca3"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => ({\n  json: {\n    action: item.json.body?.action,\n    product_id: item.json.body?.product_id,\n    store_id: item.json.body?.store_id,\n    supplier_id: item.json.body?.supplier_id,\n    reorder_quantity: item.json.body?.reorder_quantity\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        192,
+        0
+      ],
+      "id": "efaa6ec1-8530-4f79-938d-119ce552b195",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "da26e477-3d22-40cc-9658-ddfd094bcb17",
+  "meta": {
+    "instanceId": "b7bed4839b1f5da6842256055adec14f88c0d7ca4036a67709eaaaba38d0c5b0"
+  },
+  "nodeGroups": [],
+  "id": "Fc4cfAUPA2J5Bcf5",
+  "tags": []
+}
