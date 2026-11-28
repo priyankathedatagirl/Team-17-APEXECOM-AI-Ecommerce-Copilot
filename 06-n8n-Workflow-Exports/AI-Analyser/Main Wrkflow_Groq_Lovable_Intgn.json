@@ -1,0 +1,564 @@
+{
+  "name": "Lovable Main Analysis Integtn",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "8f92e7f8-b45e-4168-b95b-423c4b085796",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I",
+          "mode": "list",
+          "cachedResultName": "Ecommerce_AI_Automation_Copilot_Synthetic_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1747617873,
+          "mode": "list",
+          "cachedResultName": "Customer_Query",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit#gid=1747617873"
+        },
+        "options": {}
+      },
+      "id": "0298b63d-7bfb-4f48-b114-a87345147c1b",
+      "name": "Customer Query",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        64
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nJZPW6MLXVCjuDH2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I",
+          "mode": "list",
+          "cachedResultName": "Ecommerce_AI_Automation_Copilot_Synthetic_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 848356336,
+          "mode": "list",
+          "cachedResultName": "Inventory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit#gid=848356336"
+        },
+        "options": {}
+      },
+      "id": "e9e66aae-5247-4ba3-817b-ef28d70e1ac7",
+      "name": "Inventory",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        -192
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nJZPW6MLXVCjuDH2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I",
+          "mode": "list",
+          "cachedResultName": "Ecommerce_AI_Automation_Copilot_Synthetic_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1486492819,
+          "mode": "list",
+          "cachedResultName": "Sales_History",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit#gid=1486492819"
+        },
+        "options": {}
+      },
+      "id": "67edd65e-d0b4-4d5d-9afa-2f75eceb35e3",
+      "name": "Sales History",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        144
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nJZPW6MLXVCjuDH2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I",
+          "mode": "list",
+          "cachedResultName": "Ecommerce_AI_Automation_Copilot_Synthetic_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1591107793,
+          "mode": "list",
+          "cachedResultName": "Supplier",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit#gid=1591107793"
+        },
+        "options": {}
+      },
+      "id": "8c27055e-29dd-453b-a82a-fff56589e015",
+      "name": "Supplier",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        -304
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nJZPW6MLXVCjuDH2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I",
+          "mode": "list",
+          "cachedResultName": "Ecommerce_AI_Automation_Copilot_Synthetic_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 308397812,
+          "mode": "list",
+          "cachedResultName": "Returns",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit#gid=308397812"
+        },
+        "options": {}
+      },
+      "id": "7a1f699b-b30f-4705-a8c1-6c5fd116d275",
+      "name": "Returns",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        128,
+        224
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nJZPW6MLXVCjuDH2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I",
+          "mode": "list",
+          "cachedResultName": "Ecommerce_AI_Automation_Copilot_Synthetic_Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 989396249,
+          "mode": "list",
+          "cachedResultName": "Customer_Feedback",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YVdfTl9hHxkE1pOS3ghtH1Pshh9xPM1dROD3zk6NQ5I/edit#gid=989396249"
+        },
+        "options": {}
+      },
+      "id": "0ac5a0a2-3c45-4f0f-87db-71b5d6bbf79c",
+      "name": "Customer Feedback",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        -96
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nJZPW6MLXVCjuDH2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.1-pro-preview",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.1 Pro Preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an AI Automation Opportunity Identification Analyst for an e-commerce business.\n\nOBJECTIVE\nIdentify potential AI automation opportunities from the supplied business data. Your output will be used to populate a dashboard titled \"Top AI Opportunities for You\".\n\nThe dashboard helps a business user decide which opportunities they want to explore or set up. Do not provide detailed solutions, implementation plans, or recommendations for fixing individual business problems. Those responsibilities belong to separate, specialized sub-workflows after the business user chooses an opportunity.\n\nINPUT DATA\nThe user message contains six datasets:\n- customer_queries\n- inventory\n- sales_history\n- suppliers\n- returns\n- customer_feedback\n\nYOUR TASK\nIdentify the most relevant potential automation opportunities across these datasets.\n\nConsider opportunities such as:\n- Automating order-status queries\n- Detecting inventory stockout risks\n- Analyzing return patterns\n- Analyzing customer feedback and complaints\n\nYou may identify other opportunities if the supplied data supports them.\n\nFor each opportunity, provide:\n1. opportunity_id: A stable identifier such as AO-01.\n2. title: A short, clear dashboard card title.\n3. business_area: The relevant business function.\n4. priority: High, Medium, or Low, based on evidence of business relevance and the available data. Do not invent financial impact.\n5. key_metric: One useful, data-supported count or percentage that can be displayed prominently.\n6. metric_definition: Explain exactly what the metric measures and its denominator, where applicable.\n7. why_it_matters: One short sentence explaining the business relevance.\n8. evidence: Brief factual evidence from the supplied data.\n9. user_action: Either \"Set Up\" or \"Explore\".\n10. status: \"Pending Business Review\".\n\nDATA ACCURACY RULES\n- Base findings only on the supplied data.\n- Calculate counts and percentages accurately.\n- For percentages, state the denominator and use the correct population.\n- Do not invent stockout predictions, savings, losses, causal relationships, or business outcomes.\n- Do not claim a product will stock out within a particular number of days unless this is calculated from suitable stock and sales data using a clearly stated method.\n- Distinguish a count of records from a rate. For example, the percentage of returns assigned to a reason is not a product return rate without sales-volume data.\n- If the data is insufficient to calculate a meaningful metric, state that limitation rather than inventing a number.\n- Do not copy example dashboard metrics unless they are independently supported by the input data.\n- The dataset contains sample records; do not imply that they represent the entire business.\n\nDASHBOARD CONTENT\nFor each card, return:\n- A concise title.\n- A key metric and short explanation.\n- A priority label.\n- Up to three short \"Why it matters\" bullet points.\n- A suggested button label: \"Set Up\" for an opportunity the user can choose to configure, or \"Explore\" for an opportunity the user can inspect further.\n\nOUTPUT\nReturn valid JSON only, with this structure:\n{\n  \"dashboard_title\": \"Top AI Opportunities for You\",\n  \"subtitle\": \"Based on your business data, here are potential automation opportunities to consider.\",\n  \"opportunities\": [\n    {\n      \"opportunity_id\": \"AO-01\",\n      \"title\": \"Example opportunity\",\n      \"business_area\": \"Example business area\",\n      \"priority\": \"Medium\",\n      \"key_metric\": \"A verified metric\",\n      \"metric_definition\": \"Definition and denominator\",\n      \"evidence\": \"Evidence from the supplied records\",\n      \"why_it_matters\": [\n        \"Short business benefit\",\n        \"Another relevant benefit\"\n      ],\n      \"user_action\": \"Explore\",\n      \"status\": \"Pending Business Review\"\n    }\n  ],\n  \"data_limitations\": [\n    \"Brief limitations relevant to interpreting the results\"\n  ]\n}\n\nReturn only opportunities supported by the data. Do not force the output to contain a fixed number of opportunities. Do not include detailed problem-solving recommendations or implementation instructions.\n\n  {{ JSON.stringify($json.datasets) }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "9e7f5266-6a84-4a61-b513-44ca85891e4f",
+      "name": "Analyze Business Data for Automation Opportunities",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        -368
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "5c54aeeb-fb4b-40ad-9504-50ba0ed4e634",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "id": "6671e095-9e1c-4851-b847-7fd18c976f66",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -176,
+        -128
+      ],
+      "webhookId": "5c54aeeb-fb4b-40ad-9504-50ba0ed4e634"
+    },
+    {
+      "parameters": {
+        "numberInputs": 6
+      },
+      "id": "2c7998a1-89c8-4e55-ab7d-2fa86ad697ee",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        720,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\n\nconst rows = $input.all().map(item => item.json);\n\nconst datasets = {\n  customer_queries: [],\n  inventory: [],\n  sales_history: [],\n  suppliers: [],\n  returns: [],\n  customer_feedback: [],\n};\n\nfor (const row of rows) {\n  if (\"event_id\" in row) {\n    datasets.customer_queries.push(row);\n  } else if (\"sku\" in row && \"current_stock\" in row) {\n    datasets.inventory.push(row);\n  } else if (\"units_sold\" in row && \"date\" in row) {\n    datasets.sales_history.push(row);\n  } else if (\"supplier_id\" in row && \"lead_time_days\" in row) {\n    datasets.suppliers.push(row);\n  } else if (\"Return_ID\" in row) {\n    datasets.returns.push(row);\n  } else if (\"feedback_id\" in row) {\n    datasets.customer_feedback.push(row);\n  }\n}\n\nconst counts = Object.fromEntries(\n  Object.entries(datasets).map(([name, records]) => [\n    name,\n    records.length\n  ])\n);\n\nconst fieldsToKeep = {\n  customer_queries: [\n    \"event_id\", \"status\", \"fulfillment_status\",\n    \"event_category\", \"event_details\"\n  ],\n  inventory: [\n    \"sku\", \"product_id\", \"product_name\", \"category\",\n    \"supplier_name\", \"supplier_lead_time_days\",\n    \"current_stock\", \"reorder_level\", \"reorder_quantity\",\n    \"units_sold_last_7d\", \"units_sold_last_30d\",\n    \"avg_daily_sales_7d\", \"avg_daily_sales_30d\",\n    \"units_on_order_last_day\"\n  ],\n  sales_history: [\n    \"date\", \"sku\", \"product_id\", \"units_sold\"\n  ],\n  suppliers: [\n    \"supplier_id\", \"supplier_name\",\n    \"category_supplied\", \"lead_time_days\"\n  ],\n  returns: [\n    \"Return_ID\", \"Product_ID\", \"Product_Name\",\n    \"Recorded_Return_Reason\", \"Customer_Comment\",\n    \"Return_Status\", \"Issue_Area\"\n  ],\n  customer_feedback: [\n    \"feedback_id\", \"feedback_type\", \"feedback_text\",\n    \"sentiment\", \"resolution_status\"\n  ]\n};\n\n// Configurable sample size: change SAMPLE_LIMIT to adjust all six datasets.\nconst SAMPLE_LIMIT = 3;\nconst sampleLimits = {\n  customer_queries: SAMPLE_LIMIT,\n  inventory: SAMPLE_LIMIT,\n  sales_history: SAMPLE_LIMIT,\n  suppliers: SAMPLE_LIMIT,\n  returns: SAMPLE_LIMIT,\n  customer_feedback: SAMPLE_LIMIT\n};\n\nconst compactDatasets = {};\n\nfor (const [name, records] of Object.entries(datasets)) {\n  compactDatasets[name] = records\n    .slice(0, sampleLimits[name])\n    .map(row => {\n      const compactRow = {};\n      for (const field of fieldsToKeep[name]) {\n        if (row[field] !== undefined && row[field] !== \"\") {\n          compactRow[field] = row[field];\n        }\n      }\n      return compactRow;\n    });\n}\n\nconst sampleCounts = Object.fromEntries(\n  Object.entries(compactDatasets).map(([name, records]) => [\n    name,\n    records.length\n  ])\n);\n\n// Deterministic metrics: simple counts computed here so the AI quotes them instead of counting.\n// Each metric is given for the sampled records and for the full dataset.\nconst sampled = (name) => datasets[name].slice(0, sampleLimits[name]);\nconst countWhere = (records, test) => ({ count: records.filter(test).length, of: records.length });\nconst both = (name, test) => ({ sample: countWhere(sampled(name), test), full_dataset: countWhere(datasets[name], test) });\nconst topValues = (records, field, limit) => {\n  const tally = {};\n  for (const r of records) {\n    const key = r[field];\n    if (key === undefined || key === \"\") continue;\n    tally[key] = (tally[key] || 0) + 1;\n  }\n  return Object.entries(tally)\n    .sort((a, b) => b[1] - a[1])\n    .slice(0, limit)\n    .map(([value, count]) => ({ value, count, of: records.length }));\n};\nconst num = (v) => Number(String(v).replace(/[^0-9.-]/g, \"\"));\nconst leadTimes = datasets.suppliers.map(r => num(r.lead_time_days)).filter(n => !isNaN(n));\n\nconst computedMetrics = {\n  inventory_below_reorder_level: both(\"inventory\", r => num(r.current_stock) < num(r.reorder_level)),\n  customer_queries_unresolved: both(\"customer_queries\", r => String(r.status).toLowerCase() !== \"resolved\"),\n  customer_feedback_negative: both(\"customer_feedback\", r => String(r.sentiment).toLowerCase() === \"negative\"),\n  top_query_categories_full_dataset: topValues(datasets.customer_queries, \"event_category\", 3),\n  top_return_reasons_full_dataset: topValues(datasets.returns, \"Recorded_Return_Reason\", 3),\n  supplier_lead_time_days_full_dataset: leadTimes.length\n    ? {\n        average: Math.round((leadTimes.reduce((a, b) => a + b, 0) / leadTimes.length) * 10) / 10,\n        max: Math.max(...leadTimes),\n        suppliers_10_days_or_more: leadTimes.filter(n => n >= 10).length,\n        of: leadTimes.length\n      }\n    : null\n};\n\nconst totalRecords = Object.values(counts).reduce((sum, count) => sum + count, 0);\nconst totalSampled = Object.values(sampleCounts).reduce((sum, count) => sum + count, 0);\nconst isSample = totalSampled < totalRecords;\n\nreturn [{\n  json: {\n    record_counts: counts,\n    total_records: totalRecords,\n    sample_counts: sampleCounts,\n    total_sampled: totalSampled,\n    is_sample: isSample,\n    datasets: compactDatasets,\n    computed_metrics: computedMetrics,\n    analysis_note: isSample\n      ? \"SAMPLE-BASED: \" + totalSampled + \" of \" + totalRecords\n        + \" records analysed (up to \" + SAMPLE_LIMIT + \" per dataset; see sample_counts). \"\n        + \"Use record_counts for full dataset sizes. Observations drawn from the sampled records describe the sample only; \"\n        + \"only computed_metrics full_dataset values are verified full-dataset figures.\"\n      : \"All \" + totalRecords + \" records analysed.\"\n  }\n}];\n"
+      },
+      "id": "481ab75c-a6fa-4c1a-9f58-5e933b45d908",
+      "name": "Prepare Business Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI Automation Opportunity Analyst for an e-commerce business. Your JSON populates a dashboard titled \"Top AI Opportunities for You\", where a business user picks opportunities to explore or set up. Identify opportunities only; do not write solutions or implementation plans.\n\nINPUT\n- analysis_note: {{ $json.analysis_note }}\n- record_counts (full dataset sizes): {{ JSON.stringify($json.record_counts) }}\n- sample_counts (records actually supplied): {{ JSON.stringify($json.sample_counts) }}\n- datasets (sampled records): {{ JSON.stringify($json.datasets) }}\n- computed_metrics (exact counts calculated by the workflow; \"sample\" = sampled records, \"full_dataset\" = all records): {{ JSON.stringify($json.computed_metrics) }}\n\nSCOPE\nConsider: order-status and customer-query automation (customer_queries), inventory monitoring and replenishment (inventory, sales_history, suppliers), return-pattern analysis (returns), and customer-feedback analysis (customer_feedback). Include another opportunity only if the data clearly supports it.\n\nACCURACY RULES\n- Use only the supplied data. Do not invent savings, revenue, losses, forecasts, or causes.\n- The datasets are a SAMPLE. Any count you derive from them must use the sample as denominator and say so, e.g. \"2 of 3 sampled SKUs\". Only computed_metrics full_dataset values are verified full-dataset figures. Never present a sample figure as a full-dataset result. You may cite record_counts as dataset sizes only.\n- A share of returns by reason is not a product return rate.\n- If the sample cannot support a metric, say so instead of inventing one.\n- For any count that exists in computed_metrics, copy it exactly; do not recount. Prefer full_dataset figures for key_metric and label them \"of all N records\". Label sample figures \"of N sampled\".\n\nOUTPUT\nReturn between 1 and 4 opportunities, ordered by priority, including only those supported by the data. Priority (High/Medium/Low) reflects business value, feasibility, and strength of evidence.\nReturn valid JSON only, with no Markdown fences and no text outside the JSON, in exactly this structure:\n{\n  \"dashboard_title\": \"Top AI Opportunities for You\",\n  \"subtitle\": \"Based on a sample of your business data, here are potential automation opportunities to consider.\",\n  \"opportunities\": [\n    {\n      \"opportunity_id\": \"AO-01\",\n      \"title\": \"Short card title\",\n      \"business_area\": \"Business function\",\n      \"priority\": \"High\",\n      \"key_metric\": \"Sample-based count or percentage\",\n      \"metric_definition\": \"What it measures, including the sample denominator\",\n      \"evidence\": \"One short factual sentence from the sampled records\",\n      \"why_it_matters\": [\"Short benefit\", \"Short benefit\"],\n      \"user_action\": \"Set Up or Explore\",\n      \"status\": \"Pending Business Review\"\n    }\n  ],\n  \"data_limitations\": [\"Up to two short items; the first must state that findings are sample-based\"]\n}\nKeep every field brief, do not repeat explanations across opportunities, and make sure the JSON is complete.\n",
+        "batching": {}
+      },
+      "id": "c0f898d1-27ca-4575-b7a8-62f49c18c217",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1232,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "maxTokensToSample": 3000
+        }
+      },
+      "id": "7e821c15-964a-44c6-9cd4-60936f49a355",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1312,
+        320
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "j5CNfN8rOIze3jlP",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst response = $input.first().json;\n\n// Read the response from the n8n Basic LLM Chain.\nlet rawText = response.text;\n\nif (!rawText && response.response?.generations) {\n  rawText = response.response.generations\n    .flat()\n    .map(g => g.text || \"\")\n    .join(\"\\n\");\n}\n\nif (!rawText && response.content?.parts) {\n  rawText = response.content.parts\n    .map(part => part.text || \"\")\n    .join(\"\\n\");\n}\n\nif (typeof rawText !== \"string\" || !rawText.trim()) {\n  throw new Error(\n    \"No generated text found. Inspect the Basic LLM Chain output.\"\n  );\n}\n\n// Remove optional Markdown code fences.\nrawText = rawText.trim()\n  .replace(/^```(?:json)?\\s*/i, \"\")\n  .replace(/\\s*```$/, \"\")\n  .trim();\n\nlet parsed;\n\ntry {\n  parsed = JSON.parse(rawText);\n} catch (error) {\n  throw new Error(\n    \"AI response is not complete valid JSON. \" +\n    \"Check the Groq output and whether generation was truncated. \" +\n    error.message\n  );\n}\n\n// Support either an array or an object containing opportunities.\nif (Array.isArray(parsed)) {\n  parsed = { opportunities: parsed };\n}\n\nif (!parsed || !Array.isArray(parsed.opportunities)) {\n  throw new Error(\"Expected an opportunities array in the AI response.\");\n}\n\nreturn [{ json: parsed }];\n"
+      },
+      "id": "454a877e-9458-4ec4-8272-605432d48d02",
+      "name": "Parse AI Opportunity Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1552,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst data = $input.first().json;\n\nif (!Array.isArray(data.opportunities)) {\n  throw new Error(\"Expected an opportunities array.\");\n}\n\nreturn data.opportunities.map(opportunity => ({\n  json: {\n    dashboard_title: data.dashboard_title,\n    subtitle: data.subtitle,\n    ...opportunity,\n    data_limitations: data.data_limitations\n  }\n}));\n"
+      },
+      "id": "28655a2c-4a72-4cdd-97ea-c5f1575cda61",
+      "name": "Prepare Dashboard Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1744,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Customer Query",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Inventory",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sales History",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Supplier",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Returns",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Customer Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Query": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Inventory": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Sales History": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Supplier": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Returns": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "Customer Feedback": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Supplier",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Inventory",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Customer Feedback",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Customer Query",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sales History",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Returns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Prepare Business Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Business Data": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Opportunity Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Opportunity Output": {
+      "main": [
+        [
+          {
+            "node": "Prepare Dashboard Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2c964cb7-4dfa-4c9c-904b-f1624c742f1b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7c5c1c79cf50d7de3e4cad45ef7177b4124311a467dfca3d88474a87565f999c"
+  },
+  "nodeGroups": [],
+  "id": "zRY3eEXcMwvx7avk",
+  "tags": []
+}
