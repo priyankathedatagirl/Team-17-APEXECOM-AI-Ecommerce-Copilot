@@ -1,0 +1,443 @@
+{
+  "name": "Demo Simulation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fcc67282-09f0-4d09-9575-af9e89ea6058",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "c6f97c95-c295-4ed8-bc1f-887ea7b30f18",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -224,
+        416
+      ],
+      "webhookId": "fcc67282-09f0-4d09-9575-af9e89ea6058"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cache-key-1",
+              "name": "cache_key",
+              "type": "string",
+              "value": "={{ String($json.body?.scenario ?? $json.body?.vendor ?? $json.body?.dataset ?? 'vendor_1').toLowerCase().trim().replace(/[\\s-]+/g, '_').replace(/^(\\d)$/, 'vendor_$1') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fec37b3f-079d-4b3a-a85c-31e2219c0ff5",
+      "name": "Cache Key",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "opportunity_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "scenario",
+              "keyValue": "={{ $(\"Cache Key\").item.json.cache_key }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "a3ff200c-9fd7-447d-ab81-fd70c672f4b7",
+      "name": "Cache Lookup",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        352,
+        512
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "has-cache-1",
+              "leftValue": "={{ $json.result_json ?? \"\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9b53872e-1e72-4da3-9161-0a3ae01aced2",
+      "name": "Has Cached Result",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.parse($json.result_json) }}",
+        "options": {}
+      },
+      "id": "e241a2bd-461c-4805-aa92-7674eeff0612",
+      "name": "Respond Cached",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        864,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// Synthetic vendor generator (about 100 records per store)\n// All names, emails, phones and order IDs are fake.\n// Repeatable: the same scenario always produces the same rows.\n//   vendor_1 = VoltKart Electronics  -> top story: Stockout Risk\n//   vendor_2 = UrbanThread Fashion   -> top story: Returns (sizing)\n// ============================================================\n\n// Used ONLY when this node runs without a Webhook node (manual testing)\n//const TEST_SCENARIO = \"vendor_1\";\n\nlet raw;\ntry {\n  const body = $(\"Webhook\").first().json.body ?? {};\n  raw = body.scenario ?? body.vendor ?? body.dataset;\n  if (raw === undefined) {\n    throw new Error(\"WEBHOOK_BODY: no scenario/vendor/dataset field. Received: \" + JSON.stringify(body));\n  }\n} catch (e) {\n  if (String(e.message).startsWith(\"WEBHOOK_BODY\")) throw e;\n  raw = \"vendor_1\"; // no Webhook node found: manual test run\n}\nconst scenario = String(raw).toLowerCase().trim()\n  .replace(/[\\s-]+/g, \"_\")\n  .replace(/^(\\d)$/, \"vendor_$1\");\n\n// ---------- seeded random numbers (same seed = same data) ----------\nfunction mulberry32(seed) {\n  let a = seed >>> 0;\n  return function () {\n    a = (a + 0x6D2B79F5) | 0;\n    let t = Math.imul(a ^ (a >>> 15), 1 | a);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\n\n// ---------- vendor definitions ----------\n// products: [name, current_stock, reorder_level, daily_sales_estimate]\n// returns plan: [productNumber, reason, count]\n// feedback plan: [productNumber, theme, rating]\nconst VENDORS = {\n  vendor_1: {\n    name: \"VoltKart Electronics\", seed: 101, idBase: 2000, skuPrefix: \"VK\", pos: \"tech\",\n    products: [\n      [\"Wireless Earbuds Pro\", 9, 40, 12], [\"Fast Charger 65W\", 14, 40, 10], [\"USB-C Cable 2m\", 22, 40, 15],\n      [\"Power Bank 20000mAh\", 6, 30, 8], [\"Bluetooth Speaker Mini\", 11, 30, 7], [\"Smart Watch Lite\", 5, 30, 6],\n      [\"Over-Ear Headphones\", 8, 25, 5], [\"Wireless Mouse\", 12, 25, 6], [\"Phone Case Shockproof\", 18, 40, 9],\n      [\"Portable SSD 1TB\", 7, 20, 4], [\"Mechanical Keyboard\", 85, 20, 3], [\"HD Webcam\", 70, 20, 2],\n      [\"LED Desk Lamp\", 95, 20, 3], [\"USB Hub 7-in-1\", 60, 20, 2], [\"Laptop Sleeve 15-inch\", 80, 20, 3],\n      [\"Phone Stand Aluminium\", 90, 20, 2],\n    ],\n    suppliers: [7, 10, 14, 18, 21],\n    queries: { stock_availability: 7, order_status: 4, delivery_delay: 2, warranty: 3, refund_request: 2, general: 4, damaged_item: 1, wrong_item: 1 },\n    returns: [[2,\"Defective\",2],[4,\"Defective\",1],[1,\"Defective\",1],[3,\"Defective\",1],[11,\"Wrong item\",1],[8,\"Wrong item\",1],\n              [6,\"Changed mind\",1],[7,\"Changed mind\",1],[5,\"Changed mind\",1],[12,\"Late delivery\",1],[1,\"Late delivery\",1],\n              [13,\"Damaged packaging\",1],[14,\"Damaged packaging\",1]],\n    feedback: [[4,\"defect_tech\",2],[4,\"defect_tech\",2],[3,\"defect_tech\",3],\n               [1,\"stock\",4],[1,\"stock\",4],[4,\"stock\",4],[6,\"stock\",4],\n               [1,\"pos\",5],[2,\"pos\",5],[2,\"pos\",4],[3,\"pos\",4],[5,\"pos\",5],[5,\"pos\",4],[6,\"pos\",4],[7,\"pos\",5],[7,\"pos\",4],\n               [8,\"pos\",4],[9,\"pos\",5],[10,\"pos\",5],[11,\"pos\",5],[12,\"pos\",4],[13,\"pos\",5],[14,\"pos\",4],[15,\"pos\",5],[16,\"pos\",4]],\n  },\n  vendor_2: {\n    name: \"UrbanThread Fashion\", seed: 202, idBase: 1000, skuPrefix: \"UT\", pos: \"fashion\",\n    products: [\n      [\"Classic Cotton Tee\", 140, 25, 6], [\"Slim Fit Jeans\", 120, 25, 5], [\"Floral Summer Dress\", 95, 25, 4],\n      [\"Cotton Kurta\", 110, 25, 5], [\"Fleece Hoodie\", 80, 20, 3], [\"Denim Jacket\", 70, 20, 2],\n      [\"Linen Shirt\", 90, 20, 3], [\"Chino Trousers\", 100, 25, 4], [\"Maxi Skirt\", 85, 20, 3], [\"Knit Sweater\", 75, 20, 2],\n    ],\n    suppliers: [4, 6, 8, 5],\n    queries: { sizing: 6, order_status: 3, refund_request: 3, return_policy: 2, damaged_item: 1, general: 2, product_mismatch: 1, wrong_item: 1, complaint: 1 },\n    returns: [[2,\"Size too small\",6],[3,\"Size too small\",4],[9,\"Size too small\",2],[1,\"Size too small\",2],[4,\"Size too small\",1],\n              [2,\"Size too large\",4],[3,\"Size too large\",3],[4,\"Size too large\",1],[9,\"Size too large\",1],\n              [3,\"Not as described\",1],[10,\"Not as described\",1],[6,\"Not as described\",1],[4,\"Not as described\",1],\n              [5,\"Defective\",1],[10,\"Defective\",1],[6,\"Defective\",1],\n              [1,\"Changed mind\",1],[7,\"Changed mind\",1],[8,\"Changed mind\",1],[5,\"Late delivery\",1],[8,\"Wrong item\",1]],\n    feedback: [[2,\"sizing_small\",2],[2,\"sizing_small\",2],[2,\"sizing_small\",3],[3,\"sizing_small\",2],[3,\"sizing_small\",3],\n               [9,\"sizing_small\",3],[4,\"sizing_large\",3],[5,\"quality\",2],[10,\"quality\",2],[3,\"quality\",2],[1,\"delivery_slow\",3],\n               [1,\"pos\",5],[1,\"pos\",4],[4,\"pos\",5],[6,\"pos\",5],[5,\"pos\",5],[7,\"pos\",4],[8,\"pos\",4],[10,\"pos\",5],[2,\"pos\",4]],\n  },\n};\n\nif (!Object.prototype.hasOwnProperty.call(VENDORS, scenario)) {\n  throw new Error(\"Choose one of: \" + Object.keys(VENDORS).join(\", \"));\n}\n\n// ---------- text templates ----------\nconst QUERY_TEXT = {\n  order_status: [\n    \"Where is my order? Please share the tracking status.\", \"Can you tell me the status of order {order}?\",\n    \"Has my order {order} been shipped yet?\", \"When will my order arrive?\",\n    \"I haven't received any shipping update for order {order}.\", \"What is the expected delivery date for my order?\",\n    \"Can you confirm if my order has been dispatched?\", \"The tracking link for {order} is not working.\",\n  ],\n  delivery_delay: [\n    \"My parcel is late. When will it arrive?\", \"Order {order} was supposed to arrive yesterday. Where is it?\",\n    \"Tracking says out for delivery since morning. When will it reach me?\", \"My parcel has not moved for two days.\",\n  ],\n  stock_availability: [\n    \"When will the {product} be back in stock?\", \"Is the {product} available? It shows out of stock.\",\n    \"Can you tell me when you will restock the {product}?\", \"Please notify me when the {product} is available again.\",\n  ],\n  warranty: [\"What is the warranty period for the {product}?\", \"Does the {product} come with a warranty?\", \"How do I claim warranty for my {product}?\"],\n  refund_request: [\"I want a refund for order {order}. Please explain the process.\", \"Please refund my payment, I ordered twice by mistake.\", \"The {product} is faulty and I would like a refund.\"],\n  damaged_item: [\"The {product} arrived damaged. Please help with a replacement.\", \"My package arrived with a dented box and a broken {product}.\"],\n  general: [\"How do I update my delivery address?\", \"Do you offer cash on delivery?\", \"Do you ship outside India?\", \"Can I change the payment method for my order?\"],\n  sizing: [\"The {product} is too small. How can I exchange it for a larger size?\", \"Which size should I order for the {product}? I am between two sizes.\", \"Where can I find your size chart?\", \"The size is too large. Can I swap it?\"],\n  return_policy: [\"Can you explain your return policy?\", \"How long do refunds take after a return?\", \"Is there a fee for returning an item?\"],\n  complaint: [\"This is my third complaint and nobody has replied!\", \"I am very frustrated, nobody replied to my last message about order {order}.\"],\n  cancellation: [\"I want to cancel my order {order}.\", \"Please cancel my order, I no longer need it.\", \"Can I cancel order {order} before it ships?\"],\n  product_mismatch: [\"The {product} looks different from the photos on your website.\", \"The product is not as described on your website.\"],\n  wrong_item: [\"I received the wrong item.\", \"I ordered the {product} but got something else.\"],\n};\n\nconst FEEDBACK_TEXT = {\n  sizing_small: [[\"Runs small\", \"The {product} is tighter than the size chart says. I had to reorder a size up.\"],\n                 [\"Sizing is off\", \"Followed the size chart but the {product} was too small.\"],\n                 [\"Too tight\", \"The fit of the {product} is much smaller than expected.\"]],\n  sizing_large: [[\"Too large\", \"The {product} is a lot bigger than the size on the label.\"],\n                 [\"Slightly large\", \"Size L is a bit too large on the {product}, otherwise good.\"]],\n  quality: [[\"Poor quality\", \"The stitching on the {product} came apart after the first use.\"],\n            [\"Fabric pills quickly\", \"The {product} started pilling after two washes.\"],\n            [\"Colour faded\", \"The colour of the {product} faded after the first wash.\"]],\n  defect_tech: [[\"Stopped working\", \"The {product} stopped working after a month.\"],\n                [\"Stopped charging\", \"The {product} stopped charging after a few weeks.\"]],\n  stock: [[\"Out of stock again\", \"Love the {product} but I waited ten days for it to be back in stock.\"],\n          [\"Hard to find\", \"The {product} was out of stock twice before I could buy it.\"]],\n  delivery_slow: [[\"Delivery was slow\", \"The {product} is fine but delivery took a week.\"],\n                  [\"Late but fine\", \"The {product} arrived a few days late, though the product is good.\"]],\n  tracking: [[\"Tracking never updated\", \"The {product} is good, but the tracking never updated and I had no idea when it would arrive.\"],\n             [\"No delivery updates\", \"Good product but I got no delivery updates and had to message support.\"],\n             [\"Had to chase my parcel\", \"Had to contact support three times to find out where my parcel was.\"]],\n};\nconst POSITIVE_TEXT = {\n  tech: [[\"Great product\", \"Works exactly as described. Very happy with the {product}.\"], [\"Good value\", \"Decent {product} for the price.\"],\n         [\"Solid build\", \"Solid build and good quality. Would buy the {product} again.\"], [\"Does the job\", \"The {product} met my expectations.\"]],\n  fashion: [[\"True to size\", \"The {product} is soft and true to size.\"], [\"Looks great\", \"Fits well and looks great.\"],\n            [\"Good value\", \"Decent {product} for the price.\"], [\"Comfortable\", \"Comfortable and a good colour.\"]],\n  home: [[\"Good quality\", \"The {product} is sturdy and works well.\"], [\"Good value\", \"Decent {product} for the price.\"],\n         [\"Does the job\", \"The {product} met my expectations.\"], [\"Happy with it\", \"Looks good and easy to use.\"]],\n};\n\n// ---------- build ----------\nconst V = VENDORS[scenario];\nconst rand = mulberry32(V.seed);\nconst pickInt = (a, b) => a + Math.floor(rand() * (b - a + 1));\nconst shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };\nconst counters = {};\nconst cycle = (key, pool) => {\n  if (!(key in counters)) counters[key] = Math.floor(rand() * pool.length);\n  return pool[counters[key]++ % pool.length];\n};\nconst names = V.products.map(p => p[0]);\nconst lowStock = V.products.filter(p => p[1] < p[2]).map(p => p[0]);\nconst skuOf = n => `${V.skuPrefix}-${String(n).padStart(2, \"0\")}`;\nconst productOf = n => names[n - 1];\n\nconst FIRST = [\"Priya\",\"Rahul\",\"Ananya\",\"Karthik\",\"Meera\",\"Sanjay\",\"Divya\",\"Arjun\",\"Kavya\",\"Vikram\",\"Neha\",\"Rohan\",\"Isha\",\"Aditya\",\"Lakshmi\"];\nconst LAST = [\"Nair\",\"Verma\",\"Iyer\",\"Raman\",\"Krishnan\",\"Rao\",\"Menon\",\"Pillai\",\"Reddy\",\"Singh\",\"Gupta\",\"Mehta\",\"Kapoor\",\"Joshi\",\"Narayan\"];\nfunction fakePerson() {\n  const f = FIRST[pickInt(0, FIRST.length - 1)], l = LAST[pickInt(0, LAST.length - 1)];\n  const phone = `${pickInt(6, 9)}${String(pickInt(0, 9999)).padStart(4, \"0\")} ${String(pickInt(0, 99999)).padStart(5, \"0\")}`;\n  return { name: `${f} ${l}`, email: `${f.toLowerCase()}.${l.toLowerCase()}@example.com`, phone: rand() < 0.5 ? `+91 ${phone}` : phone };\n}\n\nconst rows = [];\n\n// 1. Customer queries (every 7th contains fake personal details, for the masking demo)\nconst qPlan = [];\nfor (const [cat, n] of Object.entries(V.queries)) for (let i = 0; i < n; i++) qPlan.push(cat);\nshuffle(qPlan).forEach((cat, i) => {\n  let text = cycle(\"q_\" + cat, QUERY_TEXT[cat])\n    .replace(/\\{product\\}/g, () => { const pool = cat === \"stock_availability\" && lowStock.length ? lowStock : names; return pool[pickInt(0, pool.length - 1)]; })\n    .replace(/\\{order\\}/g, () => (rand() < 0.5 ? \"ORD-\" : \"#\") + pickInt(10000, 99999));\n  if (i % 7 === 1) {\n    const p = fakePerson();\n    const wraps = [\n      t => `Hi, I'm ${p.name}, my email is ${p.email}. ${t}`,\n      t => `${t} Please call me on ${p.phone}.`,\n      t => `This is ${p.name}. ${t}`,\n      t => `${t} You can reach me at ${p.email} or ${p.phone}.`,\n    ];\n    text = wraps[Math.floor(i / 7) % 4](text);\n  }\n  rows.push({ event_id: `Q${i + 1}`, query_text: text, category: cat });\n});\n\n// 2. Inventory\nV.products.forEach(([name, stock, reorder, daily], i) => {\n  rows.push({ sku: skuOf(i + 1), product_name: name, current_stock: stock, reorder_level: reorder, daily_sales_estimate: daily });\n});\n\n// 3. Sales history (7-day totals, a little natural variation)\nV.products.forEach(([, , , daily], i) => {\n  rows.push({\n    sales_id: `S${i + 1}`, sku: skuOf(i + 1), units_sold: Math.round(daily * 7 * (0.92 + rand() * 0.16)),\n    period_days: 7, date: `2026-10-${String(22 + (i % 7)).padStart(2, \"0\")}`,\n  });\n});\n\n// 4. Suppliers\nV.suppliers.forEach((lead, i) => rows.push({ supplier_id: `SUP${i + 1}`, lead_time_days: lead }));\n\n// 5. Returns\nconst rPlan = [];\nfor (const [prod, reason, n] of V.returns) for (let i = 0; i < n; i++) rPlan.push([prod, reason]);\nshuffle(rPlan).forEach(([prod, reason], i) => {\n  rows.push({ Return_ID: `R${i + 1}`, sku: skuOf(prod), product_id: `P${V.idBase + prod}`, return_reason: reason });\n});\n\n// 6. Customer feedback\nshuffle(V.feedback.slice()).forEach(([prod, theme, rating], i) => {\n  const pool = theme === \"pos\" ? POSITIVE_TEXT[V.pos] : FEEDBACK_TEXT[theme];\n  const [title, text] = cycle(\"f_\" + theme, pool);\n  rows.push({\n    review_id: `REV${i + 1}`, \"Clothing ID\": V.idBase + prod, Title: title,\n    \"Review Text\": text.replace(/\\{product\\}/g, productOf(prod)), Rating: rating,\n  });\n});\n\nreturn rows.map(row => ({ json: row }));"
+      },
+      "id": "b26822ee-eb4e-4480-b273-d8677c53a313",
+      "name": "Test Scenario Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// PREPARE NODE: calculates everything in code and sends the LLM\n// only a compact summary (no raw rows). Use it instead of your\n// old prepare node. Column names are unchanged.\n// ============================================================\nconst rows = $input.all().map(item => item.json);\n\nconst datasets = {\n  customer_queries: [], inventory: [], sales_history: [],\n  suppliers: [], returns: [], customer_feedback: [],\n};\nconst classifiers = [\n  { name: \"customer_queries\", fields: [\"event_id\"] },\n  { name: \"inventory\", fields: [\"sku\", \"current_stock\"] },\n  { name: \"sales_history\", fields: [\"units_sold\", \"date\"] },\n  { name: \"suppliers\", fields: [\"supplier_id\", \"lead_time_days\"] },\n  { name: \"returns\", fields: [\"Return_ID\"] },\n  { name: \"customer_feedback\", fields: [\"Clothing ID\"] },\n];\nconst has = (row, fields) => fields.every(f => Object.prototype.hasOwnProperty.call(row, f));\n\nlet unclassified_count = 0, ambiguous_count = 0;\nfor (const row of rows) {\n  const matches = classifiers.filter(c => has(row, c.fields));\n  if (matches.length === 1) datasets[matches[0].name].push(row);\n  else if (matches.length === 0) unclassified_count++;\n  else ambiguous_count++;\n}\nconst record_counts = Object.fromEntries(Object.entries(datasets).map(([k, v]) => [k, v.length]));\n\n// ---------- helpers ----------\nconst pct = (n, d) => (d > 0 ? Number(((n / d) * 100).toFixed(1)) : null);\nconst countBy = (list, fn) => {\n  const out = {};\n  for (const x of list) { const k = fn(x); if (k !== undefined && k !== null && k !== \"\") out[k] = (out[k] || 0) + 1; }\n  return out;\n};\nconst topEntries = (obj, n = 3) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n);\nconst clip = (s, n = 140) => String(s ?? \"\").slice(0, n);\nconst priorityFor = (percentage, sample) => {\n  if (percentage === null || percentage === undefined) return \"Low\";\n  let p = percentage >= 50 ? \"High\" : percentage >= 25 ? \"Medium\" : \"Low\";\n  if (sample < 5 && p === \"High\") p = \"Medium\"; // too few items to call it High\n  return p;\n};\n\n// ---------- product lookups ----------\nconst nameBySku = {}, nameByNumber = {};\nfor (const r of datasets.inventory) {\n  const name = r.product_name || r.sku;\n  nameBySku[r.sku] = name;\n  const m = String(r.sku).match(/(\\d+)$/);\n  if (m) nameByNumber[Number(m[1])] = name;\n}\nconst productFromId = id => nameByNumber[Number(id) % 1000] || null;\n\n// ---------- customer queries ----------\n// Customer Support = order questions the AI can answer + cases that must go to a person.\n// Stock questions are reported under inventory, not as a support opportunity.\nconst qList = datasets.customer_queries;\nconst ORDER_CATS = [\"order_status\", \"delivery_delay\"];\nconst HUMAN_CATS = {\n  refund_request: \"refund requests\", cancellation: \"order cancellations\",\n  complaint: \"angry or urgent messages\", damaged_item: \"damaged items\", wrong_item: \"wrong items\",\n};\nconst orderQ = qList.filter(r => ORDER_CATS.includes(r.category));\nconst humanQ = qList.filter(r => Object.prototype.hasOwnProperty.call(HUMAN_CATS, r.category));\nconst stockQ = qList.filter(r => r.category === \"stock_availability\");\n\n// products customers actually name (counted in code, so the model never has to guess)\nconst productNames = Object.values(nameBySku);\nconst mentionsFor = list => {\n  const c = {};\n  for (const r of list) {\n    const t = String(r.query_text || \"\").toLowerCase();\n    for (const n of productNames) if (t.includes(String(n).toLowerCase())) c[n] = (c[n] || 0) + 1;\n  }\n  return topEntries(c, 3).map(([product, mentions]) => ({ product, mentions }));\n};\n\nconst queries_metrics = {\n  total_questions: qList.length,\n  order_status_and_delivery: {\n    count: orderQ.length, percentage: pct(orderQ.length, qList.length),\n    note: \"Where is my order, has it shipped, order status. The AI can answer these automatically.\",\n  },\n  needs_a_person: {\n    count: humanQ.length, percentage: pct(humanQ.length, qList.length),\n    breakdown: topEntries(countBy(humanQ, r => HUMAN_CATS[r.category]), 5).map(([type, count]) => ({ type, count })),\n    note: \"Refunds, cancellations, damaged or wrong items and angry messages go to your team.\",\n  },\n  other_questions: {\n    count: qList.length - orderQ.length - humanQ.length,\n    percentage: pct(qList.length - orderQ.length - humanQ.length, qList.length),\n  },\n};\nconst stock_questions = {\n  count: stockQ.length, percentage: pct(stockQ.length, qList.length),\n  products_mentioned: mentionsFor(stockQ),\n};\n\n// ---------- inventory + sales + suppliers ----------\nconst invList = datasets.inventory;\nconst below = invList.filter(r => Number(r.current_stock) < Number(r.reorder_level));\nconst cover = invList\n  .filter(r => Number(r.daily_sales_estimate) > 0)\n  .map(r => ({ product: r.product_name || r.sku, days_of_stock: Number((Number(r.current_stock) / Number(r.daily_sales_estimate)).toFixed(1)) }))\n  .sort((a, b) => a.days_of_stock - b.days_of_stock);\nconst inventory_metrics = {\n  total_products: invList.length,\n  products_below_reorder_level: below.length,\n  below_reorder_percentage: pct(below.length, invList.length),\n  products_with_under_3_days_of_stock: cover.filter(r => r.days_of_stock < 3).length,\n  lowest_stock_products: cover.slice(0, 3),\n  customers_asking_when_items_return: stock_questions, // supporting evidence only\n};\n\nconst sales = datasets.sales_history.map(r => ({ sku: r.sku, product: nameBySku[r.sku] || r.sku, units: Number(r.units_sold) })).sort((a, b) => b.units - a.units);\nconst lowSkus = new Set(below.map(r => r.sku));\nconst sales_metrics = {\n  units_sold_last_7_days: sales.reduce((s, r) => s + r.units, 0),\n  top_sellers: sales.slice(0, 3).map(r => ({ product: r.product, units: r.units })),\n  top_5_sellers_running_low: sales.slice(0, 5).filter(r => lowSkus.has(r.sku)).map(r => r.product),\n};\n\nconst leads = datasets.suppliers.map(r => Number(r.lead_time_days)).filter(Number.isFinite);\nconst supplier_metrics = leads.length\n  ? { suppliers: leads.length, lead_time_days_min: Math.min(...leads), lead_time_days_max: Math.max(...leads), lead_time_days_average: Number((leads.reduce((a, b) => a + b, 0) / leads.length).toFixed(1)) }\n  : { suppliers: 0 };\n\n// ---------- returns ----------\nconst retList = datasets.returns;\nconst reasonCounts = countBy(retList, r => r.return_reason);\nconst sizeRelated = retList.filter(r => /size|fit/i.test(r.return_reason)).length;\nconst [topReason, topReasonCount] = topEntries(reasonCounts, 1)[0] || [null, 0];\nconst productCounts = list => topEntries(countBy(list, r => nameBySku[r.sku] || r.sku), 3).map(([product, returns]) => ({ product, returns }));\nconst returns_metrics = {\n  total_returns: retList.length,\n  // each reason lists ITS OWN products: use these when naming products for a reason\n  top_reasons: topEntries(reasonCounts, 4).map(([reason, count]) => ({\n    reason, count, percentage: pct(count, retList.length),\n    products: productCounts(retList.filter(r => r.return_reason === reason)),\n  })),\n  size_related_returns: sizeRelated,\n  size_related_percentage: pct(sizeRelated, retList.length),\n  size_related_products: productCounts(retList.filter(r => /size|fit/i.test(r.return_reason))),\n  // all reasons mixed together: do NOT use this to talk about one specific reason\n  products_with_most_returns_any_reason: productCounts(retList),\n};\n\n// ---------- customer feedback ----------\nconst fb = datasets.customer_feedback;\nconst ratingField = [\"Rating\", \"rating\", \"star_rating\", \"stars\", \"review_rating\"].find(f => fb.some(r => Object.prototype.hasOwnProperty.call(r, f)));\nlet feedback_metrics;\nlet lowReviews = [];\nif (!ratingField) {\n  feedback_metrics = { status: \"insufficient_data\", message: \"No rating column found.\", total_reviews: fb.length };\n} else {\n  const rated = fb.filter(r => { const v = r[ratingField]; return v !== null && v !== undefined && v !== \"\" && Number.isFinite(Number(v)) && Number(v) >= 1 && Number(v) <= 5; });\n  lowReviews = rated.filter(r => Number(r[ratingField]) <= 3).map(r => ({\n    rating: Number(r[ratingField]), product: productFromId(r[\"Clothing ID\"]),\n    text: `${r.Title || \"\"}: ${r[\"Review Text\"] || \"\"}`, blob: `${r.Title || \"\"} ${r[\"Review Text\"] || \"\"}`,\n  }));\n  const themeRules = {\n    \"sizing and fit\": /\\b(size|sizing|fit|tight|small|large|loose)\\b/i,\n    \"product quality or defects\": /(stitch|fabric|pill|fade|quality|material|broke|broken|stopped|defect)/i,\n    \"delivery or tracking\": /(deliver|late|tracking|parcel|arrive|shipping|dispatch)/i,\n    \"stock availability\": /(out of stock|restock|back in stock)/i,\n  };\n  const themes = Object.entries(themeRules)\n    .map(([theme, re]) => {\n      const hits = lowReviews.filter(r => re.test(r.blob));\n      return {\n        theme, low_rated_reviews: hits.length,\n        // products behind THIS theme only: use these when naming products for the theme\n        products: topEntries(countBy(hits, r => r.product), 3).map(([product, low_rated_reviews]) => ({ product, low_rated_reviews })),\n      };\n    })\n    .filter(t => t.low_rated_reviews > 0).sort((a, b) => b.low_rated_reviews - a.low_rated_reviews);\n  feedback_metrics = {\n    status: rated.length ? \"calculated\" : \"insufficient_data\",\n    total_reviews: fb.length,\n    rated_reviews: rated.length,\n    low_rated_reviews: lowReviews.length,\n    low_rating_percentage: pct(lowReviews.length, rated.length),\n    average_rating: rated.length ? Number((rated.reduce((s, r) => s + Number(r[ratingField]), 0) / rated.length).toFixed(2)) : null,\n    complaint_themes_in_low_rated_reviews: themes,\n    products_with_most_low_ratings_any_theme: topEntries(countBy(lowReviews, r => r.product), 3).map(([product, low_rated_reviews]) => ({ product, low_rated_reviews })),\n  };\n}\n\n// ---------- priority hints (fixed rules, not the model's opinion) ----------\nconst returnsBasis = Math.max(returns_metrics.size_related_percentage ?? 0, pct(topReasonCount, retList.length) ?? 0);\nconst priority_hints = {\n  rule: \"50% or more = High, 25% to 49% = Medium, under 25% = Low. Fewer than 5 items: never High.\",\n  customer_support: { basis: \"share of customer questions about order status and delivery (answerable by AI)\", percentage: queries_metrics.order_status_and_delivery.percentage, priority: priorityFor(queries_metrics.order_status_and_delivery.percentage, qList.length) },\n  inventory: { basis: \"share of products below reorder level\", percentage: inventory_metrics.below_reorder_percentage, priority: priorityFor(inventory_metrics.below_reorder_percentage, invList.length) },\n  customer_feedback: { basis: \"share of reviews rated 3 or lower\", percentage: feedback_metrics.low_rating_percentage ?? null, priority: priorityFor(feedback_metrics.low_rating_percentage ?? null, feedback_metrics.rated_reviews ?? 0) },\n  returns: { basis: \"share of returns for the biggest cause (sizing counted together)\", percentage: returnsBasis || null, priority: priorityFor(returnsBasis || null, retList.length) },\n};\n\n// ---------- a few short examples (masked by the next node) ----------\nconst exQ = (list, n, type) => list.slice(0, n).map(r => ({ type, text: clip(r.query_text) }));\nconst samples = {\n  customer_queries: [...exQ(orderQ, 2, \"order status\"), ...exQ(humanQ, 2, \"needs a person\"), ...exQ(stockQ, 1, \"stock question\")],\n  low_rated_reviews: lowReviews.sort((a, b) => a.rating - b.rating).slice(0, 5)\n    .map(r => ({ product: r.product, rating: r.rating, text: clip(r.text) })),\n};\n\nreturn [{\n  json: {\n    summary_note: \"All totals and percentages below were calculated in code from the full data. Use them exactly. Examples are only for illustration.\",\n    record_counts,\n    total_input_records: rows.length,\n    unclassified_count,\n    ambiguous_count,\n    priority_hints,\n    metrics: {\n      customer_feedback: feedback_metrics,\n      returns: returns_metrics,\n      inventory: inventory_metrics,\n      sales: sales_metrics,\n      suppliers: supplier_metrics,\n      customer_queries: queries_metrics,\n      \n    },\n    samples,\n  },\n}];"
+      },
+      "id": "80cc3fc6-7480-4372-befa-686ebbe80138",
+      "name": "Prepare Business Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=ROLE\nYou are an AI Automation Opportunity Analyst for an e-commerce store. Using the\nbusiness summary at the end, recommend AI automation opportunities in four areas:\nCustomer Support, Inventory Management, Customer Feedback, Returns Analysis.\nRecommend an area only when the data supports it.\n\nABOUT THE DATA\nYou receive a SUMMARY, not raw rows. Totals and percentages were calculated in\ncode and are exact: use them as given, never recalculate them.\n\"priority_hints\" gives the priority for each area: copy it exactly\n(customer_support = Customer Support, inventory = Inventory Management,\ncustomer_feedback = Customer Feedback, returns = Returns Analysis).\n\"samples\" are a few example messages for flavour only; never quote them as statistics.\nWhere to look:\n- Customer Support: metrics.customer_queries (biggest topics and their shares)\n- Inventory Management: metrics.inventory, metrics.sales, metrics.suppliers\n- Customer Feedback: metrics.customer_feedback\n- Returns Analysis: metrics.returns\n\nWHICH OPPORTUNITIES TO RETURN\n- Include every area whose priority is High or Medium.\n- Include a Low area only if the data shows a specific, named product problem,\n  and include at most one Low area.\n- Order them: High first, then Medium, then Low.\n- If nothing qualifies, return an empty opportunities array and explain why in\n  data_limitations.\n- Do not invent numbers, trends, savings or causes. Low stock is not a\n  guaranteed stockout. A share of returns with one reason is not a return rate.\n\nWRITING RULES (write for a store owner, not an analyst)\n- Never use these words: dataset, table, record, field, column, metrics, summary,\n  numerator, denominator. Never show SKU codes or IDs.\n- Say \"customers\", \"orders\", \"products\", \"reviews\", \"returns\".\n  Name products by their product name, at most three per sentence.\n- Never start a value with a label such as \"What the data shows:\" or\n  \"Why it matters:\".\n- Every field must add a NEW fact. Never repeat the key metric or another\n  field's sentence.\n- If fewer than 5 items sit behind a number, say \"small sample\" in plain words.\n- If the same product appears among the top returns and the low-rated reviews,\n  say so in the evidence of both cards.\n\nFIELD GUIDE\n- title: an action in 8 words or fewer, in plain words.\n- key_metric: one plain sentence with the number.\n- metric_definition: one short plain sentence on the basis, such as\n  \"Based on 36 returns, 24 were size-related.\" No formulas.\n- evidence: ONE sentence of 25 words or fewer that names the products or the\n  main theme. Do not restate the key metric.\n- why_it_matters: exactly two short strings. (1) One sentence of business impact,\n  20 words or fewer. (2) One sentence starting \"The automation will\" that says what\n  it does for the owner, 20 words or fewer.\n- priority: copy from priority_hints for that area.\n- user_action: \"Set Up\" for the four areas above.\n- status: \"Pending Business Review\".\n- data_limitations: 0 to 2 plain-language sentences, only if relevant.\n\nSTYLE EXAMPLE (a different business; copy the style, never the facts)\n{\n  \"opportunity_id\": \"AO-01\",\n  \"title\": \"Reorder garden tools before they sell out\",\n  \"business_area\": \"Inventory Management\",\n  \"priority\": \"High\",\n  \"key_metric\": \"7 of 10 products are running low on stock\",\n  \"metric_definition\": \"Based on 10 products, 7 are below their reorder level.\",\n  \"evidence\": \"Spades, hoses and plant pots are selling faster than your stock lasts.\",\n  \"why_it_matters\": [\n    \"Sold-out items mean lost sales and disappointed customers.\",\n    \"The automation will alert your team before each product runs out.\"\n  ],\n  \"user_action\": \"Set Up\",\n  \"status\": \"Pending Business Review\"\n}\n\nOUTPUT FORMAT\nReturn valid JSON only. No Markdown fences, no questions, no text outside the JSON.\nEverything you need is in the data below.\n{\n  \"dashboard_title\": \"Top AI Opportunities for You\",\n  \"subtitle\": \"Based on your business data, here are potential automation opportunities to consider.\",\n  \"opportunities\": [ ...objects like the example above, numbered AO-01, AO-02, ... ],\n  \"data_limitations\": []\n}\n\nOnly describe a product as a \"top seller\" if it appears in\nsales.top_5_sellers_running_low. Do not combine facts from different\nlists in one sentence; if unsure, state only the fact you are certain of.\nThe automation never places orders by itself: write that it will\n\"alert your team\" or \"flag products to reorder\", never \"auto-reorder\"\nor \"trigger reorders\".\n\nCustomer Support is ONLY about order questions (where is my order, shipped,\nstatus) that the AI can answer, plus refunds, cancellations, damaged or wrong\nitems and angry messages that go to a person. Build this card from\nmetrics.customer_queries. Never base it on stock-availability questions.\nMention how many questions need a person (needs_a_person) so the owner sees\nthat sensitive cases are escalated, not automated.\nStock questions (metrics.inventory.customers_asking_when_items_return) may only\nappear as extra evidence in the Inventory card.\nName products from \"products_mentioned\" only; say \"customers have asked about\",\nnot \"frequently\", when the counts are 1 or 2.\n\nWhen naming products for a return reason, use only the \"products\" list inside\nthat reason. For sizing, use size_related_products. Never use\nproducts_with_most_returns_any_reason to describe a specific reason.\nSay \"most common cause\", never \"main cause\", unless it is over 50%.\nNever write that the automation contacts suppliers or customers by itself:\nuse \"alert your team\" or \"flag for your team\".\n\nCustomer Support card: the key_metric must be the order_status_and_delivery\nshare (the same number that sets the priority). Mention needs_a_person only\nin the evidence.\nTitles must match the main theme in the evidence. For Customer Feedback, use the\nfirst theme in complaint_themes_in_low_rated_reviews: call it a \"quality\" issue\nonly if that theme is product quality or defects; if it is sizing, say sizing.\nWhen naming products for a theme, use only that theme's own \"products\" list.\nDo not say \"recent\" (the data has no dates).\nDescribe what the automation WILL do (\"will flag\", \"will route\"), never\n\"are escalated\" as if it already happens.\n\nWhen naming products in a Customer Support card, use only the\n\"products_mentioned\" list of that topic. If the counts are small\n(1 or 2 mentions), do not say \"frequently\"; say \"customers have asked about\".\n\nINCLUSION RULE (follow exactly, no exceptions):\n- High or Medium priority: always include.\n- Low priority: include only if\n  metrics.customer_feedback.complaint_themes_in_low_rated_reviews\n  has at least one theme with low_rated_reviews >= 2 AND\n  metrics.customer_feedback.products_with_most_low_ratings_any_theme\n  has at least one product with low_rated_reviews >= 2.\n  If both conditions are not met, do not include the Low card.\n  Never include more than one Low card.\n\nBUSINESS SUMMARY\n{{ JSON.stringify($json) }}",
+        "batching": {}
+      },
+      "id": "02546d33-98be-4dc6-8248-d3ce797d8361",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1408,
+        624
+      ],
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 6000
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "maxTokensToSample": 6000
+        }
+      },
+      "id": "886e91df-8030-49d4-a491-3e6685b3c063",
+      "name": "Groq Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        848
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "6jrkq0KJYOFd0MC7",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\n\n// 0. Already parsed (structured output parser, JSON mode, etc.)\nfor (const c of [response, response.output, response.json, response.data]) {\n  if (c && typeof c === \"object\" && !Array.isArray(c) && Array.isArray(c.opportunities)) {\n    return [{ json: c }];\n  }\n}\n\n// 1. Stop early if Gemini was cut off or blocked\nconst finish = response.finishReason ?? response.candidates?.[0]?.finishReason;\nif (finish && ![\"STOP\", \"FINISH_REASON_UNSPECIFIED\"].includes(String(finish))) {\n  throw new Error(\n    \"Gemini did not finish normally (finishReason: \" + finish + \"). \" +\n    \"If this is MAX_TOKENS, raise the max output tokens or shorten the answer; \" +\n    \"if it is SAFETY, check the prompt and input.\"\n  );\n}\n\n// 2. Get the text (ignores Gemini 'thinking' parts)\nfunction partsToText(parts) {\n  if (!Array.isArray(parts)) return \"\";\n  return parts\n    .filter(p => p && p.thought !== true)\n    .map(p => p.text || \"\")\n    .join(\"\\n\");\n}\n\nfunction extractText(data) {\n  const tries = [\n    partsToText(data.content?.parts),\n    partsToText(data.candidates?.[0]?.content?.parts),\n    data.text,\n    data.output,\n    data.response,\n    typeof data.content === \"string\" ? data.content : \"\",\n    data.message?.content,\n    data.choices?.[0]?.message?.content,\n    data.generations?.[0]?.[0]?.text,\n  ];\n  for (const t of tries) {\n    if (typeof t === \"string\" && t.trim()) return t;\n  }\n  throw new Error(\n    \"No text found in LLM output. Available keys: \" + Object.keys(data).join(\", \")\n  );\n}\n\nconst rawText = extractText(response);\n\n// 3. Parse the JSON, tolerating fences, extra words and trailing commas\nfunction extractJsonCandidate(text) {\n  let v = text.trim()\n    .replace(/^```(?:json)?\\s*/i, \"\")\n    .replace(/\\s*```\\s*$/, \"\")\n    .trim();\n  const starts = [v.indexOf(\"{\"), v.indexOf(\"[\")].filter(i => i >= 0);\n  if (!starts.length) return v;\n  const start = Math.min(...starts);\n  const close = v[start] === \"{\" ? \"}\" : \"]\";\n  const end = v.lastIndexOf(close);\n  return end > start ? v.slice(start, end + 1) : v.slice(start);\n}\n\nfunction parseJson(text) {\n  const whole = text.trim()\n    .replace(/^```(?:json)?\\s*/i, \"\")\n    .replace(/\\s*```\\s*$/, \"\")\n    .trim();\n  let parsed;\n  try {\n    parsed = JSON.parse(whole);                  // clean JSON, or JSON inside a string\n  } catch (e0) {\n    const candidate = extractJsonCandidate(text); // drop surrounding words\n    try {\n      parsed = JSON.parse(candidate);\n    } catch (e1) {\n      const fixed = candidate                     // last resort: trailing commas, control characters\n        .replace(/,\\s*([}\\]])/g, \"$1\")\n        .replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g, \"\");\n      parsed = JSON.parse(fixed);\n    }\n  }\n  if (typeof parsed === \"string\") parsed = parseJson(parsed); // JSON encoded as a string\n  return parsed;\n}\n\nlet parsed;\ntry {\n  parsed = parseJson(rawText);\n} catch (error) {\n  throw new Error(\n    \"Could not parse LLM JSON: \" + error.message +\n    \". Output starts: \" + rawText.slice(0, 300) +\n    \" ... ends: \" + rawText.slice(-200)\n  );\n}\n\n// 4. Normalise the shape to { opportunities: [...] }\nif (Array.isArray(parsed)) {\n  parsed =\n    parsed.length === 1 && Array.isArray(parsed[0]?.opportunities)\n      ? parsed[0]\n      : { opportunities: parsed };\n}\n\nif (parsed && typeof parsed === \"object\" && !Array.isArray(parsed.opportunities)) {\n  const keys = Object.keys(parsed);\n  const key =\n    keys.find(k => Array.isArray(parsed[k]) && /opportunit/i.test(k)) ??\n    keys.find(k => Array.isArray(parsed[k]));\n  if (key) parsed = { ...parsed, opportunities: parsed[key] };\n}\n\nif (!parsed || typeof parsed !== \"object\" || !Array.isArray(parsed.opportunities)) {\n  throw new Error(\n    \"Expected an object containing an opportunities array. Received keys: \" +\n    (parsed && typeof parsed === \"object\" ? Object.keys(parsed).join(\", \") : typeof parsed)\n  );\n}\nif (parsed.opportunities.length === 0) {\n  throw new Error(\"The opportunities array is empty.\");\n}\n\nreturn [{ json: parsed }];"
+      },
+      "id": "b39eead7-2142-4b67-8b38-3ebbd0eb57f0",
+      "name": "Parse AI Opportunity Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1856,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\n\n// Force include/exclude Low cards based on the data\n// The LLM never decides this again\nconst metrics = $('Prepare Business Data').first().json.metrics;\nconst feedback = metrics.customer_feedback;\nconst returns = metrics.returns;\nconst inventory = metrics.inventory;\nconst queries = metrics.customer_queries;\n\nconst priorityRules = {\n  'Customer Feedback': feedback.low_rating_percentage,\n  'Returns Analysis': returns.top_reasons?.[0]?.percentage,\n  'Inventory Management': inventory.below_reorder_percentage,\n  'Customer Support': queries.order_status_and_delivery?.percentage,\n};\n\nconst opportunities = input.opportunities.filter(opp => {\n  const pct = priorityRules[opp.business_area];\n  if (opp.priority === 'High' || opp.priority === 'Medium') return true;\n  if (opp.priority === 'Low') {\n  return pct !== null && pct !== undefined && pct >= 10;\n}\n  return true;\n});\n\nconst AREAS = [\n  'Customer Support',\n  'Inventory Management', \n  'Customer Feedback',\n  'Returns Analysis'\n];\n\nconst presentAreas = new Set(opportunities.map(o => o.business_area));\n\nAREAS.forEach(area => {\n  const pct = priorityRules[area];\n  if (!presentAreas.has(area) && pct !== null && pct !== undefined && pct >= 10) {\n    // Model skipped this area but data says it qualifies - add a fallback card\n    opportunities.push({\n      opportunity_id: `AO-0${opportunities.length + 1}`,\n      title: `Review ${area} opportunity`,\n      business_area: area,\n      priority: pct >= 50 ? 'High' : pct >= 25 ? 'Medium' : 'Low',\n      key_metric: `${pct}% share identified in this area.`,\n      metric_definition: `Based on the data provided.`,\n      evidence: `Data shows a ${pct}% rate in this area worth reviewing.`,\n      why_it_matters: [`This area has an automation opportunity based on your data.`],\n      user_action: 'Set Up',\n      status: 'Pending Business Review'\n    });\n  }\n});\n\nreturn [{ json: { ...input, opportunities } }];"
+      },
+      "id": "2e4dcf54-fa36-469d-b06a-5b847b6ec015",
+      "name": "Prepare Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2560,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "07dfd688-c71f-4bd1-b2f3-f501e327f2dd",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2800,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "opportunity_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "scenario",
+              "keyValue": "={{ $(\"Cache Key\").first().json.cache_key }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "scenario": "={{ $(\"Cache Key\").first().json.cache_key }}",
+            "result_json": "={{ JSON.stringify($json) }}"
+          },
+          "matchingColumns": [
+            "scenario"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "efc66f08-58dc-4a2b-8c34-75263039bc4c",
+      "name": "Save To Cache",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2160,
+        704
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Cache Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cache Key": {
+      "main": [
+        [
+          {
+            "node": "Cache Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cache Lookup": {
+      "main": [
+        [
+          {
+            "node": "Has Cached Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Cached Result": {
+      "main": [
+        [
+          {
+            "node": "Respond Cached",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Test Scenario Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Scenario Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare Business Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Business Data": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Opportunity Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Opportunity Output": {
+      "main": [
+        [
+          {
+            "node": "Prepare Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Summary": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save To Cache",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8711099d-0372-4012-9962-ae982b65d985",
+  "meta": {
+    "instanceId": "430bf15b5c63c1f75e460a70849b7eef5dadb7de5d7f789edef91a229ea63a0c"
+  },
+  "nodeGroups": [
+    {
+      "id": "b7a2b034-5576-41c3-9ef4-420cb1dbc212",
+      "name": "Check saved result",
+      "nodeIds": [
+        "fec37b3f-079d-4b3a-a85c-31e2219c0ff5",
+        "a3ff200c-9fd7-447d-ab81-fd70c672f4b7",
+        "9b53872e-1e72-4da3-9161-0a3ae01aced2"
+      ],
+      "description": "Looks up a stored answer for the requested vendor so repeat requests reply instantly without calling the AI"
+    },
+    {
+      "id": "bf43b9c9-4d11-4810-a79b-4c1e51ed0cc3",
+      "name": "Analyse business data",
+      "nodeIds": [
+        "b26822ee-eb4e-4480-b273-d8677c53a313",
+        "80cc3fc6-7480-4372-befa-686ebbe80138",
+        "02546d33-98be-4dc6-8248-d3ce797d8361",
+        "886e91df-8030-49d4-a491-3e6685b3c063",
+        "b39eead7-2142-4b67-8b38-3ebbd0eb57f0"
+      ],
+      "description": "Builds the vendor data, summarises it, and asks the AI for ranked automation opportunities"
+    },
+    {
+      "id": "6aad01df-b650-40a4-924d-c39cf05bd796",
+      "name": "Reply and remember",
+      "nodeIds": [
+        "2e4dcf54-fa36-469d-b06a-5b847b6ec015",
+        "07dfd688-c71f-4bd1-b2f3-f501e327f2dd",
+        "efc66f08-58dc-4a2b-8c34-75263039bc4c"
+      ],
+      "description": "Applies priority rules, returns the result to the UI, and stores it for the next request"
+    }
+  ],
+  "id": "rQKgfueUupYv2wFG",
+  "tags": []
+}
