@@ -14,3 +14,5 @@ The workflow receives customer enquiries through a webhook, retrieves customer a
 ## Evidence
 
 Screenshots and the workflow JSON export will be maintained in this folder.
+
+![Customer Query Workflow](../../06-n8n-Workflow-Exports/Customer-Queries/Customer-Query-Automation-Workflow.png)
