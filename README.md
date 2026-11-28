@@ -300,14 +300,56 @@ These enhancements are future opportunities and are not presented as completed f
 
 # Repository Documentation
 
-The repository is organised into six main sections:
+The APEXECOM project repository is organised into seven main sections:
 
-- [01 – Project Blueprint](01-Project-Blueprint/)
-- [02 – Architecture and Design](02-Architecture-and-Design/)
-- [03 – Application Source Code](03-Application-Source-Code/)
-- [04 – n8n Workflow Exports](04-n8n-Workflow-Exports/)
-- [05 – Screenshots and Evidence](05-Screenshots-and-Evidence/)
-- [06 – Testing and Project Results](06-Testing-and-Project-Results/)
+### 01 – Project Overview
+Contains the project introduction, problem statement, objectives, and vendor journey.
+
+[Explore Project Overview](01-Project-Overview/)
+
+[Read the Problem Statement](01-Project-Overview/Problem-Statement.md)
+
+### 02 – Business Analysis
+Contains business requirements, functional requirements, user stories, and acceptance criteria.
+
+[Explore Business Analysis](02-Business-Analysis/)
+
+### 03 – System Architecture
+Contains system architecture, technology stack, data flow, and interactive Mermaid diagrams.
+
+[Explore System Architecture](03-System-Architecture/)
+
+### 04 – Use Cases
+Documents the four e-commerce automation use cases.
+
+- [Customer Queries](04-Use-Cases/Customer-Queries/README.md)
+- [Inventory Management](04-Use-Cases/Inventory-Management/README.md)
+- [Returns Management](04-Use-Cases/Returns-Management/README.md)
+- [Customer Feedback Analysis](04-Use-Cases/Customer-Feedback-Analysis/README.md)
+
+[Explore All Use Cases](04-Use-Cases/)
+
+### 05 – Application Source Code
+Contains the application source code for the main website, vendor gateway, simulation mode, and dashboards.
+
+[Explore Application Source Code](05-Application-Source-Code/)
+
+### 06 – n8n Workflow Exports
+Contains the exported n8n automation workflows organised by business use case.
+
+[Explore n8n Workflow Exports](06-n8n-Workflow-Exports/)
+
+### 07 – Screenshots and Testing
+Contains project screenshots, application evidence, workflow executions, and testing documentation.
+
+[Explore Screenshots and Testing](07-Screenshots-and-Testing/)
+
+---
+
+**APEXECOM | Team 17**
+
+*Understanding business problems. Designing intelligent solutions. Connecting automation with business operations.*
+
 
 ---
 
