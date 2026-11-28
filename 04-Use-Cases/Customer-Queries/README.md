@@ -1,42 +1,138 @@
-# Customer Queries Automation
+# Customer Query Automation
 
 ## 1. Overview
 
-The Customer Queries use case focuses on helping e-commerce businesses organise and process incoming customer enquiries through workflow automation.
+Customer Query Automation is one of the four core business automation modules of the APEXECOM AI E-Commerce Copilot.
 
-**Team Responsibility:** Sindhuja Pidugu Manoharan
+The purpose of this workflow is to help e-commerce businesses manage incoming customer enquiries, understand customer intent, retrieve relevant information, and route queries appropriately.
+
+Common customer enquiries include order tracking, delivery status, cancellation requests, refund enquiries, and other customer support questions.
+
+The workflow uses n8n to coordinate data retrieval, AI-based query classification, automated responses, database updates, and escalation notifications.
 
 ## 2. Business Problem
 
-E-commerce businesses receive customer enquiries about products, orders, delivery, payments, and other services. Managing repetitive queries manually can consume time and make it difficult to identify requests that need human assistance.
+E-commerce businesses receive large numbers of customer enquiries every day.
 
-## 3. Proposed Solution
+Support teams often spend considerable time answering repetitive questions, especially those related to order tracking and delivery updates.
 
-APEXECOM demonstrates how an automated workflow can receive customer query information, process and classify queries, and identify cases that require further attention.
+More complex or sensitive enquiries, such as cancellations, refunds, and complaints from angry customers, require additional attention from a manager.
 
-## 4. Workflow Approach
+Manually reviewing and routing every enquiry can increase response time and create additional workload for customer support teams.
 
-1. Receive customer query information.
-2. Trigger the configured n8n workflow.
-3. Process and organise the query.
-4. Identify its relevant category.
-5. Flag queries requiring human assistance.
-6. Make the relevant output available for review.
+## 3. Objectives
 
-## 5. Expected Benefits
+- Receive incoming customer enquiries through a webhook.
+- Retrieve relevant customer and shipping information from Supabase.
+- Classify customer intent using AI.
+- Handle routine enquiries through automated responses where verified information is available.
+- Identify sensitive or high-priority enquiries.
+- Escalate cases requiring human assistance.
+- Update ticket status and maintain a tracking record.
+- Provide visibility into customer queries through the dashboard.
 
-- Better organisation of customer enquiries.
-- Reduced repetitive manual handling.
-- Improved visibility into customer requests.
-- Identification of queries requiring human assistance.
+## 4. Workflow Architecture – n8n
 
-## 6. Technology Used
+### Step 1: Webhook Trigger
 
-- n8n – Workflow automation.
-- OpenAI – AI support where configured.
-- Lovable – Application interface and dashboard.
-- Supabase or configured data source – Data storage and retrieval.
+A webhook receives the incoming customer query and starts the workflow.
 
-## 7. Project Evidence
+The incoming query acts as the input for the automation process.
 
-Screenshots, workflow exports, and testing evidence are maintained in the main repository's `07-Screenshots-and-Testing/Customer-Queries/` folder and `06-n8n-Workflow-Exports/Customer-Queries/` folder.
+### Step 2: Retrieve Customer Records
+
+The workflow queries Supabase to retrieve relevant customer records and shipping details.
+
+This allows the AI processing stage to use available business information rather than relying only on the customer's message.
+
+### Step 3: AI Classification and Routing
+
+The customer query is passed to a Groq Chat Model through a Basic LLM Chain.
+
+The AI analyses the customer's intent and determines the appropriate status and handling route.
+
+Examples include:
+
+- Routine order tracking enquiry.
+- Delivery-related question.
+- Cancellation request.
+- Refund enquiry.
+- Complex or sensitive customer complaint.
+
+### Step 4: Automated Actions
+
+Based on the classification and routing result, the workflow:
+
+- Updates the ticket status in Supabase.
+- Sends an automated response to the customer.
+- Notifies the manager through email when escalation is required.
+- Logs the final status into a tracking Google Sheet.
+
+## 5. Dashboard Experience
+
+The Customer Query module provides business owners with a centralized view of incoming customer enquiries.
+
+The dashboard supports:
+
+- Monitoring incoming customer tickets.
+- Viewing AI classification results.
+- Identifying routine enquiries and complex escalations.
+- Reviewing automated responses sent to customers.
+- Viewing high-priority cases in a **Needs Attention** queue.
+- Reviewing escalated tickets and taking appropriate action.
+- Marking escalated tickets as resolved after the manager has handled them.
+
+This provides visibility into the customer support process and helps managers monitor unresolved enquiries.
+
+## 6. Human-in-the-Loop Escalation
+
+Not every customer enquiry should be handled automatically.
+
+High-priority or sensitive cases, including cancellation requests, refund enquiries, and angry customers, are flagged for manual manager review.
+
+The manager can review the ticket, take the appropriate action, and mark it as resolved in the dashboard.
+
+The workflow must not invent order status or perform consequential actions without appropriate authorization.
+
+## 7. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| n8n | Workflow automation and orchestration. |
+| Supabase | Customer records, shipping details, and ticket status. |
+| Groq Chat Model | AI-powered customer intent classification. |
+| Gmail | Manager escalation notifications. |
+| Google Sheets | Tracking final ticket status. |
+| Lovable | Customer query dashboard and management interface. |
+
+## 8. Expected Business Value
+
+- Reduces repetitive manual customer support work.
+- Helps customers receive responses to routine enquiries faster.
+- Improves visibility into unresolved customer tickets.
+- Helps managers identify sensitive cases requiring attention.
+- Creates a more structured customer query handling process.
+- Maintains a record of ticket status and escalation activity.
+
+## 9. Workflow Evidence
+
+Add the following project evidence to this folder:
+
+- Customer Query Automation n8n workflow screenshot.
+- Customer Query Automation JSON export.
+- Dashboard screenshots showing query classification and ticket management.
+- Execution screenshots showing successful processing and escalation, where available.
+
+## 10. Implementation Notes
+
+The workflow documentation is based on the supplied APEX AI Copilot Detailed Use Case Workflows document.
+
+The documented workflow uses a webhook, Supabase record retrieval, Groq AI classification, automated customer replies, manager email notifications, and Google Sheets tracking.
+
+Detailed node configurations, prompts, and exact input/output schemas can be added alongside the actual workflow export.
+
+## Conclusion
+
+Customer Query Automation helps e-commerce businesses manage customer enquiries through AI-powered classification, automated responses, and human-assisted escalation.
+
+It combines automation with manager oversight to make customer support more organized and efficient.
