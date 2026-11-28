@@ -35,3 +35,5 @@ Analyse Business Data → Discover Opportunities → Generate Recommendations �
 - [Vendor Journey](Vendor-Journey.md)
 
 Explore the main repository README for the overall project introduction and application links.
+
+![APEXECOM – E-Commerce AI Automation Copilot](07-Screenshots-and-Testing/E-commerce%20AI%20Automation%20Copilot.jpeg)
