@@ -22,12 +22,5 @@ Using AI to analyse customer feedback, classify sentiment, identify key issues, 
 
 Each use case has its own business problem, automation workflow, inputs, outputs, and expected business value.
 
-
-
-
 The individual folders contain the documentation for each solution.
-
-## Workflow Screenshot
-
-![Customer Feedback Analysis](../../07-Screenshots-and-Testing/Customer%20Feedback%20analysis.png)
 
