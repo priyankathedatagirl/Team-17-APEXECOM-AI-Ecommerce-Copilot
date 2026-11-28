@@ -1,0 +1,630 @@
+{
+  "name": "Customer Query Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "a2c99bb5-1879-4ad8-a9d7-97705b94b5da",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "62de3575-b98f-4473-a512-d2505996fa59",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "a2c99bb5-1879-4ad8-a9d7-97705b94b5da"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "fykqxkrrtcfwzlkrfwhy",
+        "tableId": "business_events",
+        "limit": 5,
+        "orderBy": "event_id.asc",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event_category",
+              "condition": "eq",
+              "keyValue": "query"
+            },
+            {
+              "keyName": "demo_scenario_tag",
+              "condition": "eq",
+              "keyValue": "support_overload"
+            },
+            {
+              "keyName": "status",
+              "condition": "is",
+              "keyValue": "NULL"
+            },
+            {
+              "keyName": "event_category",
+              "condition": "eq",
+              "keyValue": "query"
+            }
+          ]
+        }
+      },
+      "id": "27460c85-da1e-48be-892e-bef8ab04a355",
+      "name": "Getting records from Supabase",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        320,
+        336
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "2fEeH765teOgTSYb",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "get",
+        "projectRef": "fykqxkrrtcfwzlkrfwhy",
+        "tableId": "shipping_details",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "order_id",
+              "keyValue": "={{ $('Getting records from Supabase').item.json.order_id }}"
+            }
+          ]
+        }
+      },
+      "id": "b9338fee-a0bc-4777-afa5-5cf0d6e8d05a",
+      "name": "Getting shipping Details",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        592,
+        304
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "2fEeH765teOgTSYb",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI customer support agent for APEX Ecom. \n\nCustomer Name: {{ $('Getting records from Supabase').item.json.customer_name }}\nOrder Number: {{ $('Getting records from Supabase').item.json.order_id }}\nCurrent Shipping Status: {{ $('Getting records from Supabase').item.json.fulfillment_status }}\nCustomer Message: {{ $('Getting records from Supabase').item.json.event_details }}\n\n-- LOGISTICS LOOKUP DATA --\nShipping Date: {{ $json.shipped_date }}\nCarrier: {{ $json.carrier }}\n\nTask Requirements:\n1. Classify the intent (e.g., \"Order Status\", \"Damaged Item\", \"Refund Request\").\n2. Determine the routing decision. If it is a simple tracking/status query, output \"automate\". If the customer is angry, wants a refund, or it's a complex issue, output \"escalate\".\n3. If \"automate\" AND the status is Shipped/Delivered, draft a polite response including their exact Shipping Date, Carrier, and this tracking link: acme.com/track/{{ $('Getting records from Supabase').item.json.order_id }}.\n4. If \"automate\" AND the status is Pending, politely inform them it is still processing and will ship soon.\n5. If \"escalate\", set draft_reply to EXACTLY this text, keeping the \\n line breaks: \"Hi {{ $('Getting records from Supabase').item.json.customer_name }},\\n\\nThank you for reaching out, and we sincerely apologize for the inconvenience. Our support team has received your request and will contact you shortly regarding Order #{{ $('Getting records from Supabase').item.json.order_id }}.\\n\\nWe appreciate your patience.\\n\\nBest regards,\\nAPEX Ecom Support Team\"\n6. For \"automate\" replies, format the draft_reply as a professional email. Use newline characters (\\n) to create paragraph breaks. Start with a greeting line \"Hi {{ $('Getting records from Supabase').item.json.customer_name }},\" on its own line followed by a blank line (\\n\\n), then a short thank-you sentence, then a blank line and the shipping details as a new paragraph, then a blank line and the tracking link on its own line, and end with a standard professional sign-off (for example \"Best regards,\\nAPEX Ecom Support Team\"). Never use placeholders such as [Your Name].\n\nOutput ONLY a valid JSON object matching this structure:\n{\n  \"event_id\": {{ $('Getting records from Supabase').item.json.event_id }},\n  \"intent\": \"[Insert classified intent]\",\n  \"extracted_order_id\": \"{{ $('Getting records from Supabase').item.json.order_id }}\",\n  \"action_taken\": \"[If automate: 'ai_handled', If escalate: 'escalated']\",\n  \"response_status\": \"[If automate: 'Email sent', If escalate: 'Escalated']\",\n  \"routing_decision\": \"[automate OR escalate]\",\n  \"draft_reply\": \"[Insert drafted message here]\"\n}",
+        "batching": {
+          "batchSize": 5,
+          "delayBetweenBatches": 10000
+        }
+      },
+      "id": "90b34da2-811a-44fb-8dd5-f1c65ad4d3be",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1616,
+        64
+      ],
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 6000
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "id": "a37e49e3-ca96-4859-af8e-ec279d337c56",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1536,
+        256
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "6jrkq0KJYOFd0MC7",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ai",
+              "name": "ai",
+              "type": "object",
+              "value": "={{ JSON.parse($json.text.replace(/```(json)?/gi, \"\").trim()) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f724448c-268c-4052-80b0-80d6496b3745",
+      "name": "Parse AI Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1840,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "projectRef": "fykqxkrrtcfwzlkrfwhy",
+        "tableId": "business_events",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "event_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Getting records from Supabase').item.json.event_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "={{ $json.ai.routing_decision === 'escalate' ? 'escalated' : 'ai_handled' }}"
+            },
+            {
+              "fieldId": "Response",
+              "fieldValue": "={{ $json.ai.draft_reply }}"
+            }
+          ]
+        }
+      },
+      "id": "fa3e4c8f-6df3-436f-9e02-efca48d403fc",
+      "name": "Updating Ticket Status",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2144,
+        448
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "2fEeH765teOgTSYb",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: \"success\", processed: $input.all().length, escalated: $input.all().filter(i => i.json.status === \"escalated\").length, ai_handled: $input.all().filter(i => i.json.status === \"ai_handled\").length }) }}",
+        "options": {}
+      },
+      "id": "00e8d2b5-b714-4887-8419-91fd865c506f",
+      "name": "Respond to Dashboard",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        2368,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZnlRdD9uHLhVg3g-y8kx5CyJkcGp_HaYro6xrBbGLUg",
+          "mode": "list",
+          "cachedResultName": "Customer Query",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZnlRdD9uHLhVg3g-y8kx5CyJkcGp_HaYro6xrBbGLUg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 246778210,
+          "mode": "list",
+          "cachedResultName": "Log_entry",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZnlRdD9uHLhVg3g-y8kx5CyJkcGp_HaYro6xrBbGLUg/edit#gid=246778210"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "query_id": "={{ $('Parse AI Result').item.json.ai.event_id }}",
+            "customer_name": "={{ $('Getting records from Supabase').item.json.customer_name }}",
+            "customer_query": "={{ $('Getting records from Supabase').item.json.event_details }}",
+            "Intent": "={{ $('Parse AI Result').item.json.ai.intent }}",
+            "order_id ": "={{ $('Parse AI Result').item.json.ai.extracted_order_id }}",
+            "action_taken": "={{ $('Parse AI Result').item.json.ai.action_taken }}",
+            "Response": "={{ $('Parse AI Result').item.json.ai.draft_reply }}",
+            "Timestamp": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "query_id"
+          ],
+          "schema": [
+            {
+              "id": "query_id",
+              "displayName": "query_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_query",
+              "displayName": "customer_query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Intent",
+              "displayName": "Intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "order_id ",
+              "displayName": "order_id ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "action_taken",
+              "displayName": "action_taken",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Response",
+              "displayName": "Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "fed79b5f-08bd-418f-bee7-f21564203972",
+      "name": "Updating Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2560,
+        80
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "xJsVVEdCryIHluE4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sinduja.manoharan@gmail.com",
+        "subject": "={{ $('Parse AI Result').item.json.ai.routing_decision === 'escalate' ? \"We're looking into your Order #\" : 'Update on your Order #' }}{{ $('Parse AI Result').item.json.ai.extracted_order_id }}",
+        "message": "=<div style=\"background:#f4f5f7;padding:24px 0;font-family:Arial,Helvetica,sans-serif;\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;margin:0 auto;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #e5e7eb;\">\n<tr><td style=\"background:#1f3a5f;padding:20px 32px;color:#ffffff;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\"><tr><td style=\"background:#f59e0b;color:#1f3a5f;font-size:20px;font-weight:bold;width:44px;height:44px;text-align:center;vertical-align:middle;border-radius:8px;\">A</td><td style=\"padding-left:12px;vertical-align:middle;\"><div style=\"font-size:22px;font-weight:bold;letter-spacing:1px;color:#ffffff;\">APEX <span style=\"color:#f59e0b;\">Ecom</span></div><div style=\"font-size:13px;color:#c9d6e8;margin-top:2px;\">Customer Support</div></td></tr></table></td></tr>\n<tr><td style=\"background:#eef2f7;padding:12px 32px;color:#1f3a5f;font-size:13px;\">Order <strong>#{{ $('Parse AI Result').item.json.ai.extracted_order_id }}</strong> &nbsp;|&nbsp; {{ $now.toFormat('dd LLL yyyy') }}</td></tr>\n<tr><td style=\"padding:28px 32px;color:#333333;font-size:15px;line-height:1.6;\">{{ $('Parse AI Result').item.json.ai.draft_reply.replace(/(?:https?:\\/\\/)?(acme\\.com\\/track\\/[A-Za-z0-9_-]+)/g, '<a href=\"https://$1\" style=\"display:inline-block;background:#1f3a5f;color:#ffffff;padding:10px 22px;border-radius:4px;text-decoration:none;font-weight:bold;\">Track your order</a>').replace(/\\n/g, '<br>') }}</td></tr>\n<tr><td style=\"background:#f9fafb;padding:20px 32px;color:#888888;font-size:12px;line-height:1.5;border-top:1px solid #e5e7eb;\">Need more help? Simply reply to this email and our support team will get back to you.<br>&copy; {{ $now.year }} APEX Ecom. All rights reserved.</td></tr>\n</table>\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "acc1bf04-5549-4272-b4ee-a793de299155",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1104,
+        256
+      ],
+      "webhookId": "0586c4e0-b89e-4345-8beb-614b7a0049c9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LNGnkZIb7H2RniSn",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "fykqxkrrtcfwzlkrfwhy",
+        "tableId": "business_events",
+        "limit": 10,
+        "orderBy": "status",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "escalated"
+            },
+            {
+              "keyName": "resolved",
+              "condition": "eq",
+              "keyValue": "false"
+            }
+          ]
+        }
+      },
+      "id": "375913e1-a2b0-479f-9fae-1000ebddd40e",
+      "name": "Get many rows",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        848,
+        0
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "2fEeH765teOgTSYb",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nif (items.length === 0) {\n  return [];\n}\n\n// 1. Deduplicate tickets so each order appears once\nconst uniqueItems = [];\nconst seenOrders = new Set();\nitems.forEach(item => {\n  const orderId = item.json.order_id;\n  if (!seenOrders.has(orderId)) {\n    seenOrders.add(orderId);\n    uniqueItems.push(item);\n  }\n});\n\nconst esc = (v) => String(v == null ? '' : v)\n  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\n\nconst sheetUrl = 'https://docs.google.com/spreadsheets/d/1ZnlRdD9uHLhVg3g-y8kx5CyJkcGp_HaYro6xrBbGLUg/edit?gid=246778210#gid=246778210';\nconst today = $now.toFormat('dd LLL yyyy, hh:mm a');\nconst count = uniqueItems.length;\n\n// 2. Ticket rows\nlet rows = '';\nuniqueItems.forEach((item, i) => {\n  const bg = i % 2 === 0 ? '#ffffff' : '#f9fafb';\n  rows += '<tr style=\"background:' + bg + ';\">'\n    + '<td style=\"padding:12px;border-bottom:1px solid #e5e7eb;font-weight:bold;color:#1f3a5f;white-space:nowrap;\">#' + esc(item.json.order_id) + '</td>'\n    + '<td style=\"padding:12px;border-bottom:1px solid #e5e7eb;color:#333333;white-space:nowrap;\">' + esc(item.json.customer_name) + '</td>'\n    + '<td style=\"padding:12px;border-bottom:1px solid #e5e7eb;color:#555555;font-style:italic;\">&ldquo;' + esc(item.json.event_details) + '&rdquo;</td>'\n    + '</tr>';\n});\n\n// 3. Branded HTML email\nlet html = '<div style=\"background:#f4f5f7;padding:24px 0;font-family:Arial,Helvetica,sans-serif;\">'\n  + '<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:680px;margin:0 auto;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #e5e7eb;\">'\n  // Header\n  + '<tr><td style=\"background:#1f3a5f;padding:20px 32px;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\"><tr>'\n  + '<td style=\"background:#f59e0b;color:#1f3a5f;font-size:20px;font-weight:bold;width:44px;height:44px;text-align:center;vertical-align:middle;border-radius:8px;\">A</td>'\n  + '<td style=\"padding-left:12px;vertical-align:middle;\"><div style=\"font-size:22px;font-weight:bold;letter-spacing:1px;color:#ffffff;\">APEX <span style=\"color:#f59e0b;\">Ecom</span></div>'\n  + '<div style=\"font-size:13px;color:#c9d6e8;margin-top:2px;\">Support Escalation Digest</div></td>'\n  + '</tr></table></td></tr>'\n  // Date strip\n  + '<tr><td style=\"background:#eef2f7;padding:12px 32px;color:#1f3a5f;font-size:13px;\">Report generated: <strong>' + today + '</strong></td></tr>'\n  // Body\n  + '<tr><td style=\"padding:28px 32px;color:#333333;font-size:15px;line-height:1.6;\">'\n  + '<p style=\"margin:0 0 16px;\">Dear Manager,</p>'\n  + '<p style=\"margin:0 0 20px;\">The AI support assistant has completed processing the latest support queue. The following tickets have been escalated and require your personal attention. An acknowledgement reply has already been prepared for each affected customer.</p>'\n  // Stat card\n  + '<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:0 0 24px;\"><tr><td style=\"background:#fff7e6;border-left:4px solid #f59e0b;padding:14px 20px;border-radius:4px;\">'\n  + '<div style=\"font-size:28px;font-weight:bold;color:#1f3a5f;\">' + count + '</div>'\n  + '<div style=\"font-size:13px;color:#555555;\">Open escalated ticket' + (count === 1 ? '' : 's') + ' awaiting review</div>'\n  + '</td></tr></table>'\n  // Ticket table\n  + '<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border:1px solid #e5e7eb;border-radius:6px;border-collapse:separate;font-size:14px;\">'\n  + '<tr style=\"background:#1f3a5f;color:#ffffff;\"><th align=\"left\" style=\"padding:12px;\">Order</th><th align=\"left\" style=\"padding:12px;\">Customer</th><th align=\"left\" style=\"padding:12px;\">Customer message</th></tr>'\n  + rows\n  + '</table>'\n  + '<p style=\"margin:24px 0 12px;\">Please review the details and update each ticket\\'s status in the escalation log once resolved.</p>'\n  + '<p style=\"margin:0 0 24px;\"><a href=\"' + sheetUrl + '\" style=\"display:inline-block;background:#1f3a5f;color:#ffffff;padding:12px 24px;border-radius:4px;text-decoration:none;font-weight:bold;\">View Escalation Log</a></p>'\n  + '<p style=\"margin:0;\">Best regards,<br>APEX Ecom AI Support Assistant</p>'\n  + '</td></tr>'\n  // Footer\n  + '<tr><td style=\"background:#f9fafb;padding:20px 32px;color:#888888;font-size:12px;line-height:1.5;border-top:1px solid #e5e7eb;\">This is an automated internal report generated by the APEX Ecom support workflow.<br>&copy; ' + $now.year + ' APEX Ecom. All rights reserved.</td></tr>'\n  + '</table></div>';\n\nreturn [{ json: { summary_email: html, ticket_count: count } }];"
+      },
+      "id": "086e1a81-c927-455c-80f8-ad257b1053b7",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "sinduja.manoharan@gmail.com",
+        "subject": "=APEX Ecom | {{ $json.ticket_count }} Escalated Ticket{{ $json.ticket_count === 1 ? '' : 's' }} Awaiting Your Review",
+        "message": "={{ $json.summary_email }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "348faa63-d619-4f1e-8dc5-540c21cf2564",
+      "name": "Manager Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1296,
+        0
+      ],
+      "webhookId": "900bd48c-c63c-4509-a7f7-784290e24356",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LNGnkZIb7H2RniSn",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Getting records from Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Getting records from Supabase": {
+      "main": [
+        [
+          {
+            "node": "Getting shipping Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Getting shipping Details": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Result": {
+      "main": [
+        [
+          {
+            "node": "Updating Ticket Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Updating Ticket Status": {
+      "main": [
+        [
+          {
+            "node": "Respond to Dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Dashboard": {
+      "main": [
+        [
+          {
+            "node": "Updating Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Manager Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1c080963-7ada-47c6-b82d-c69b3b0f918b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "430bf15b5c63c1f75e460a70849b7eef5dadb7de5d7f789edef91a229ea63a0c"
+  },
+  "nodeGroups": [
+    {
+      "id": "4d6c4e2c-1d1b-4349-a694-65f511f68036",
+      "name": "Gather Records",
+      "nodeIds": [
+        "27460c85-da1e-48be-892e-bef8ab04a355",
+        "b9338fee-a0bc-4777-afa5-5cf0d6e8d05a"
+      ],
+      "description": "Pulls up to 10 unprocessed support queries and looks up each order's shipping date and carrier"
+    },
+    {
+      "id": "122fdcfa-f1ff-4649-9e9f-a47a9edd2e89",
+      "name": "Classify and save status",
+      "nodeIds": [
+        "90b34da2-811a-44fb-8dd5-f1c65ad4d3be",
+        "a37e49e3-ca96-4859-af8e-ec279d337c56",
+        "f724448c-268c-4052-80b0-80d6496b3745",
+        "fa3e4c8f-6df3-436f-9e02-efca48d403fc",
+        "00e8d2b5-b714-4887-8419-91fd865c506f"
+      ],
+      "description": "AI classifies tickets in paced batches, saves status to the database, then replies to the dashboard with final counts"
+    },
+    {
+      "id": "6b8603ab-3ebc-4c0c-89cd-982aa3735659",
+      "name": "Notify customers & manager",
+      "nodeIds": [
+        "acc1bf04-5549-4272-b4ee-a793de299155",
+        "375913e1-a2b0-479f-9fae-1000ebddd40e",
+        "086e1a81-c927-455c-80f8-ad257b1053b7",
+        "348faa63-d619-4f1e-8dc5-540c21cf2564"
+      ],
+      "description": "Drafts customer emails, then one digest of open escalations for the manager"
+    }
+  ],
+  "id": "3jjv7FJEqHxqib6q",
+  "tags": []
+}
