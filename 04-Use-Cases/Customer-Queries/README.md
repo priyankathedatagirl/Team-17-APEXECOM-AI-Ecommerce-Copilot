@@ -40,8 +40,3 @@ APEXECOM demonstrates how an automated workflow can receive customer query infor
 ## 7. Project Evidence
 
 Screenshots, workflow exports, and testing evidence are maintained in the main repository's `07-Screenshots-and-Testing/Customer-Queries/` folder and `06-n8n-Workflow-Exports/Customer-Queries/` folder.
-
-## Project Visual – Our Four Use Cases
-
-![APEXECOM - Our Four Use Cases](../../07-Screenshots-and-Testing/Our%20Four%20Use%20Cases.png)
-
