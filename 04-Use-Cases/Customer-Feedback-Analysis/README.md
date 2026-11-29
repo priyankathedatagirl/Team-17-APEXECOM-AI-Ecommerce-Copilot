@@ -594,7 +594,7 @@ The n8n workflow export is maintained in the project repository.
 
 **Workflow file:** `FinalCustomerFeedback_Analysis.json`
 
-[Download Customer Feedback Analysis – n8n Workflow JSON](../../06-n8n-Workflow-Exports/Customer-Feedback%20Analysis/FinalCustomerFeedback_Analysis.json)
+[Download Customer Feedback Analysis – n8n Workflow JSON](../../06-n8n-Workflow-Exports/Customer%20Feedback%20Analysis/FinalCustomerFeedback_Analysis.json)
 
 The JSON export can be imported into an n8n instance after configuring the required credentials and environment-specific settings.
 
