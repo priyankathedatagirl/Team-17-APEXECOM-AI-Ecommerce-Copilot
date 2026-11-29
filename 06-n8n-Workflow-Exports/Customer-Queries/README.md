@@ -1,18 +1,26 @@
-# Customer Query Automation – n8n Workflow
+# Customer Queries – n8n Workflow Exports
 
-This folder contains the n8n workflow export and supporting screenshots for the Customer Query Automation use case.
+This folder contains the n8n workflow JSON exports for the Customer Queries automation module.
 
-## Workflow Files
+The workflows support automated customer enquiry processing, information retrieval, query handling and customer communication.
 
-- Customer Query Automation JSON export
-- Customer Query Automation workflow screenshot
+## Workflow Export
 
-## Workflow Overview
+| File | Description |
+|---|---|
+| Customer Query Automation JSON | Main n8n workflow export for customer query automation |
 
-The workflow receives customer enquiries through a webhook, retrieves customer and shipping information from Supabase, uses a Groq Chat Model for query classification, and performs the configured response, escalation, and tracking actions.
+## Workflow Resources
 
-## Evidence
+- [View Customer Queries Use Case Documentation](../../04-Use-Cases/Customer-Queries/README.md)
+- [View Customer Queries Screenshots](../../07-Screenshots-and-Testing/)
 
-Screenshots and the workflow JSON export will be maintained in this folder.
+## Import and Configuration
 
-![Customer Query Workflow](../../06-n8n-Workflow-Exports/Customer-Queries/Customer-Query-Automation-Workflow.png)
+1. Import the JSON file into your n8n instance.
+2. Configure the required Supabase and Gmail credentials.
+3. Verify webhook URLs and connected services.
+4. Review the workflow nodes and update configuration where necessary.
+5. Test using sample customer enquiry data before activation.
+
+**Note:** The exported workflow may require credentials, webhook URLs and integration settings to be configured in your own environment.
