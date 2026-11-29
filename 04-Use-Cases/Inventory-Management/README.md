@@ -382,12 +382,27 @@ Its central objective is to move inventory management from reactive stock monito
 
 ---
 
-## n8n Workflow JSON Downloads
+## Workflow Screenshots
 
-The following files contain the n8n workflow exports for the Inventory Management automation module.
+### Inventory Automation Workflow
 
-1. [Download Low Stock Inventory Workflow](../../06-n8n-Workflow-Exports/Inventory-Management/Inventory%20%E2%80%93%20LowStock_SB.json)
+![Inventory Automation Workflow](../../07-Screenshots-and-Testing/Inventory-Management/Inventory-Workflow.png)
 
-2. [Download Procurement Approval Workflow](../../06-n8n-Workflow-Exports/Inventory-Management/Procurement%20Approval.json)
+*Fig 1. n8n Orchestration for Inventory Management Automation*
 
-3. [Download Stockout Risk Detection Workflow](../../06-n8n-Workflow-Exports/Inventory-Management/Stockout%20Risk_SB.json)
+### Procurement Approval Workflow
+
+![Procurement Approval Workflow](../../07-Screenshots-and-Testing/Inventory-Management/Procurement-Approval-Workflow.png)
+
+*Fig 2. Human-in-the-Loop Procurement Approval Workflow*
+
+## Workflow JSON Exports
+
+The following n8n workflow exports are available for download:
+
+1. [Download Low Stock Inventory Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Inventory%20%E2%80%93%20LowStock_SB.json)
+2. [Download Inventory Intelligence Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Inventory%20Intelligence_Anjana.json)
+3. [Download Procurement Approval Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Procurement%20Approval.json)
+4. [Download Stockout Risk Detection Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Stockout%20Risk_SB.json)
+
+**Note:** Before executing an imported workflow, configure your own credentials, API connections, database access, and webhook URLs. Never share private credentials or API keys.
