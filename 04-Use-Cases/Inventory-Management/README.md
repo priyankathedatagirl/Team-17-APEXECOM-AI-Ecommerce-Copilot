@@ -399,8 +399,7 @@ Its central objective is to move inventory management from reactive stock monito
 The following n8n workflow exports are available for download:
 
 1. [Download Low Stock Inventory Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Inventory%20%E2%80%93%20LowStock_SB.json)
-2. [Download Inventory Intelligence Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Inventory%20Intelligence_Anjana.json)
-3. [Download Procurement Approval Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Procurement%20Approval.json)
-4. [Download Stockout Risk Detection Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Stockout%20Risk_SB.json)
+2. [Download Procurement Approval Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Procurement%20Approval.json)
+3. [Download Stockout Risk Detection Workflow JSON](../../06-n8n-Workflow-Exports/Inventory-Management/Stockout%20Risk_SB.json)
 
 **Note:** Before executing an imported workflow, configure your own credentials, API connections, database access, and webhook URLs. Never share private credentials or API keys.
