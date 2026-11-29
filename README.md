@@ -272,7 +272,7 @@ No unverified performance or accuracy figures are assumed.
 
 | Team Member | Contribution |
 |---|---|
-| Sindhuja | Customer Queries and Simulation Mode |
+| Sinduja | Customer Queries and Simulation Mode |
 | Shilpa | Inventory Management and shared project datasets |
 | Anjana | Original problem statement, Returns Management and main dashboard |
 | Priyanka | Customer Feedback Analysis, Business Analysis, team coordination, documentation and integration planning |
