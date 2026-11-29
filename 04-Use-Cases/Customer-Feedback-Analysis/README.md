@@ -549,9 +549,6 @@ The operations team can investigate the issue and consider improvements to produ
 
 ## 10. Project Evidence and Screenshots
 
-The screenshots below document the workflow, dashboard, feedback records, AI resolution panel, escalation panel, and Gmail notification.
-## 10. Project Evidence and Screenshots
-
 The following screenshots demonstrate the n8n automation workflow, Customer Feedback Intelligence dashboard, individual feedback analysis, and Gmail escalation notification.
 
 ### 10.1 n8n Workflow – Customer Feedback Analysis
