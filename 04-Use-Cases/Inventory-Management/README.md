@@ -382,17 +382,15 @@ Its central objective is to move inventory management from reactive stock monito
 
 ---
 
-## Workflow Screenshots
-
 ### Inventory Automation Workflow
 
-![Inventory Automation Workflow](../../07-Screenshots-and-Testing/Inventory-Management/Inventory-Workflow.png)
+![Inventory Automation Workflow](../../07-Screenshots-and-Testing/Screenshot%20-%20Inventory%20Workflow.png)
 
 *Fig 1. n8n Orchestration for Inventory Management Automation*
 
 ### Procurement Approval Workflow
 
-![Procurement Approval Workflow](../../07-Screenshots-and-Testing/Inventory-Management/Procurement-Approval-Workflow.png)
+![Procurement Approval Workflow](../../07-Screenshots-and-Testing/Screenshot%20-%20Procurement%20Approval%20button%20integration.png)
 
 *Fig 2. Human-in-the-Loop Procurement Approval Workflow*
 
