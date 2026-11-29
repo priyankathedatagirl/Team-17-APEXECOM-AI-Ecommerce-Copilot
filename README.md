@@ -357,7 +357,3 @@ Contains project screenshots, application evidence, workflow executions, and tes
 
 
 ---
-
-**APEXECOM | Team 17**
-
-*Understanding business problems. Designing intelligent solutions. Connecting automation with business operations.*
