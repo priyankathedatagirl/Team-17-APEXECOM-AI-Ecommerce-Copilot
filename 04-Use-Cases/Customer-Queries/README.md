@@ -138,11 +138,21 @@ Customer Query Automation helps e-commerce businesses manage customer enquiries 
 It combines automation with manager oversight to make customer support more organized and efficient.
 
 ---
-## n8n Workflow Evidence
+## Dashboard Screenshots
 
-### Workflow Screenshot
+The Customer Queries dashboard provides a consolidated view of customer enquiries and their processing status. It helps businesses monitor customer requests, track query handling and view the results of automated query processing.
 
-![Customer Query Automation Workflow](../../07-Screenshots-and-Testing/Customer-Query-Automation-Workflow.png)
+### Customer Queries Dashboard – Overview
+
+![Customer Queries Dashboard Overview](../../07-Screenshots-and-Testing/Customer-Query%20Dashboard-1.png)
+
+*Fig 2. Customer Queries Dashboard – Overview of customer enquiry records and query status*
+
+### Customer Queries Dashboard – Detailed View
+
+![Customer Queries Dashboard Detailed View](../../07-Screenshots-and-Testing/Customer-Query%20Dashboard-2.png)
+
+*Fig 3. Customer Queries Dashboard – Detailed view of query management and processing*
 
 ### Workflow JSON Export
 
