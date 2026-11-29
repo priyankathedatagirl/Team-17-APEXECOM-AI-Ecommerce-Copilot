@@ -148,6 +148,20 @@ The journey is designed to:
 7. Allow the vendor to explore the Vendor Gateway.
 
 **Simulation Mode note:** The simulation uses sample-store data and does not trigger live business workflows for real vendors.
+---
+
+## 07.1 Explore the APEXECOM Platform
+
+Explore the complete APEXECOM website walkthrough to understand the platform structure, vendor registration journey, application modules, dashboard features, AI-powered opportunity discovery and automation capabilities.
+
+📘 **[Explore APEXECOM – Platform Overview](05-Application-Source-Code/APEXECOM-Platform-Overview.md)**
+
+You can also explore the live applications:
+
+- [Main APEXECOM Website](https://apex-ecom-copilot.lovable.app)
+- [Vendor Gateway](https://apex-vendor-copilot-gateway.lovable.app)
+- [Simulation Mode](https://apexecom-demo.vercel.app/)
+- [Team Dashboard](https://team17-apex-ecomm.lovable.app)
 
 ---
 
