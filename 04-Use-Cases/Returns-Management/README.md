@@ -290,13 +290,23 @@ Detailed node configurations, statistical formulas, JavaScript logic, Gemini pro
 
 The following section provides access to the technical implementation of this use case, including n8n workflow orchestration screenshots and downloadable workflow JSON exports.
 
-### Workflow Screenshots
+## Workflow Screenshot
 
-[View n8n Workflow Screenshots](../../06-n8n-Workflow-Exports/Return-Analysis/)
+### Returns Pattern Analysis Workflow
 
-### Download n8n Workflow JSON
+![Returns Pattern Analysis Workflow](../../07-Screenshots-and-Testing/Returns-Management/Returns-Pattern-Analysis-Workflow.png)
 
-[View and Download Customer Queries Workflow JSON](../../06-n8n-Workflow-Exports/Return-Analysis/)
+*Fig 1. n8n Orchestration for Returns Pattern Analysis*
+
+## Workflow JSON Exports
+
+The following n8n workflow exports are available for download:
+
+1. [Download Return Pattern Analyzer JSON](../../06-n8n-Workflow-Exports/Return-Analysis/Return%20Pattern%20Analyzer.json)
+2. [Download Return Pattern Supabase Workflow JSON](../../06-n8n-Workflow-Exports/Return-Analysis/Return%20Pattern_Supabase.json)
+3. [Download Returns Analysis Workflow JSON](../../06-n8n-Workflow-Exports/Return-Analysis/Returns_2.11.26.json)
+
+**Note:** Before executing an imported workflow, configure your own credentials, API connections, database access, and webhook URLs. Never share private credentials or API keys.
 
 
 ## Conclusion
