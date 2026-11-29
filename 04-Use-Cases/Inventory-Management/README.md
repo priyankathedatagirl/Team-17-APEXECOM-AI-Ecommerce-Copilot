@@ -394,6 +394,24 @@ Its central objective is to move inventory management from reactive stock monito
 
 *Fig 2. Human-in-the-Loop Procurement Approval Workflow*
 
+---
+
+## Dashboard Screenshots
+
+The Inventory Management dashboard provides a consolidated view of inventory health, stock availability, stockout risks and replenishment activities. It helps businesses monitor inventory levels and make informed stock management decisions.
+
+### Inventory Dashboard – Overview
+
+![Inventory Dashboard Overview](../../07-Screenshots-and-Testing/InventoryDashboard-1.png)
+
+*Fig 3. Inventory Management Dashboard – Overview of inventory performance and stock status*
+
+### Inventory Dashboard – Detailed View
+
+![Inventory Dashboard Detailed View](../../07-Screenshots-and-Testing/Inventory%20Dashboard-2.png)
+
+*Fig 4. Inventory Management Dashboard – Detailed inventory insights and monitoring*
+
 ## Workflow JSON Exports
 
 The following n8n workflow exports are available for download:
