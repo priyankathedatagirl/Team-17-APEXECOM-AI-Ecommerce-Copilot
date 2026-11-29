@@ -99,7 +99,7 @@ The video demonstrates the end-to-end vendor journey and shows how the frontend 
 
 ### Step 2 – Explore the APEXECOM Website
 
-![APEXECOM Website Introduction](https://raw.githubusercontent.com/priyankathedatagirl/Team-17-APEXECOM-AI-Ecommerce-Copilot/main/07-Screenshots-and-Testing/2part-Apexcom%20website.png)
+![APEXECOM Website Introduction](https://github.com/priyankathedatagirl/Team-17-APEXECOM-AI-Ecommerce-Copilot/blob/main/07-Screenshots-and-Testing/2part-Apexecom%20website.png?raw=true)
 
 *Fig 1. APEXECOM Website Introduction.*
 
