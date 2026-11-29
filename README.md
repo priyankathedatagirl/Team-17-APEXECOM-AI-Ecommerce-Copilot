@@ -91,13 +91,13 @@ The objective is to demonstrate how different operational processes can be conne
 
 ## Use Case 1 – Customer Queries
 
-**Project Owner:** Sindhuja
+**Project Owner:** Sinduja
 
-**Business Problem:** Customer enquiries, particularly repetitive and order-related questions, require time and manual attention.
+**Business Problem:**  High volumes of routine customer inquiries (e.g., order tracking) create operational bottlenecks, delaying response times for complex or sensitive issues.
 
-**Solution:** An AI-assisted customer query workflow designed to support enquiry processing and customer assistance.
+**Solution:** An intelligent AI workflow that automatically resolves routine queries while securely escalating sensitive tickets (refunds, complaints) to a centralized dashboard for manager action.
 
-**Business Value:** More organised handling of customer enquiries and a foundation for faster customer support.
+**Business Value:** Drastically reduces manual support overhead, provides instant answers to customers, and ensures strict business control by keeping a human-in-the-loop for financial decisions.
 
 ## Use Case 2 – Inventory Management
 
