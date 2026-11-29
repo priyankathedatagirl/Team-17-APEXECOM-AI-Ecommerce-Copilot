@@ -294,10 +294,27 @@ The following section provides access to the technical implementation of this us
 
 ### Returns Pattern Analysis Workflow
 
-![Returns Pattern Analysis Workflow](../../07-Screenshots-and-Testing/Returns-Management/Returns-Pattern-Analysis-Workflow.png)
+![Returns Pattern Analysis Workflow](../../07-Screenshots-and-Testing/Return%20Pattern%20Analysis.png)
 
 *Fig 1. n8n Orchestration for Returns Pattern Analysis*
 
+---
+
+## Dashboard Screenshots
+
+The Returns Management dashboard presents analysed return data through visual summaries, performance indicators and AI-generated insights. It helps businesses identify recurring return reasons, product-related issues and areas requiring attention.
+
+### Returns Dashboard – Overview
+
+![Returns Dashboard Overview](../../07-Screenshots-and-Testing/ReturnDashboard1.png)
+
+*Fig 2. Returns Management Dashboard – Overview of return metrics and insights*
+
+### Returns Dashboard – Detailed Analysis
+
+![Returns Dashboard Detailed Analysis](../../07-Screenshots-and-Testing/ReturnDashboard2.png)
+
+*Fig 3. Returns Management Dashboard – Detailed return analysis and patterns*
 ## Workflow JSON Exports
 
 The following n8n workflow exports are available for download:
