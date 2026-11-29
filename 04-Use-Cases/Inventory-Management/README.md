@@ -390,7 +390,7 @@ Its central objective is to move inventory management from reactive stock monito
 
 ### Procurement Approval Workflow
 
-![Procurement Approval Workflow](../../07-Screenshots-and-Testing/Screenshot%20-%20Procurement%20Approval%20button%20integration.png)
+![Procurement Approval Workflow](../../07-Screenshots-and-Testing/Screenshot%20-%20Procument%20Approval%20button%20integration.png)
 
 *Fig 2. Human-in-the-Loop Procurement Approval Workflow*
 
