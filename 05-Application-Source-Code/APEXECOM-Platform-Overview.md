@@ -87,162 +87,109 @@ Numerical inventory calculations and other deterministic business rules remain s
 
 ---
 
-## 4. Complete APEXECOM Website Walkthrough
+## 4. Complete APEXECOM Website Walkthrough Video
 
-The following sequence demonstrates the complete experience of a prospective vendor, starting from the main website and continuing through enquiry submission, automated notifications, registration, and access to the Co-Pilot dashboard.
+### Step 1 – Main APEXECOM Website
 
-### 4.1 Step 1 – APEXECOM Main Website
+Watch the complete APEXECOM platform demonstration, starting from the main website and continuing through the enquiry form, automated email notifications, n8n workflow, vendor registration, and the final Co-Pilot dashboard.
 
-The main website introduces APEXECOM and explains how the platform can support e-commerce businesses.
+**[▶ Watch the Complete APEXECOM Website Walkthrough](../07-Screenshots-and-Testing/1-Apex%20ecom%20Website.mp4)**
 
-**Website:** https://apex-ecom-copilot.lovable.app
+The video demonstrates the end-to-end vendor journey and shows how the frontend application connects with backend automation workflows.
 
-The landing page introduces the platform's purpose, its AI-powered automation vision, and the value it aims to provide to e-commerce businesses.
+### Step 2 – Explore the APEXECOM Website
 
-**Screenshot 1 – APEXECOM Main Website**
+![APEXECOM Website Introduction](../07-Screenshots-and-Testing/2part-Apexcom%20website.png)
 
-![APEXECOM Main Website](../07-Screenshots-and-Testing/REPLACE-WITH-EXACT-IMAGE-1-FILENAME.png)
+*Fig 1. APEXECOM Website Introduction.*
 
-*Fig 1. APEXECOM website landing page and introduction.*
+### Step 3 – Explore Platform Features
 
-### 4.2 Step 2 – Explore the APEXECOM Website
+![APEXECOM Features](../07-Screenshots-and-Testing/3-Our%20Features.png)
 
-The next website section explains the platform and its AI-powered business automation approach.
+*Fig 2. APEXECOM Platform Features.*
 
-It introduces how businesses can use AI and automation to improve operational activities and manage repetitive business processes.
+### Step 4 – Explore Automation Services
 
-**Screenshot 2 – APEXECOM Website Introduction**
+![APEXECOM Services](../07-Screenshots-and-Testing/4-Our%20Services.png)
 
-![APEXECOM Website Introduction](../07-Screenshots-and-Testing/REPLACE-WITH-EXACT-IMAGE-2-FILENAME.png)
+*Fig 3. Four Core Business Automation Services.*
 
-*Fig 2. APEXECOM platform introduction and business automation overview.*
+### Step 5 – Submit an Enquiry
 
-### 4.3 Step 3 – Explore Platform Features
+![APEXECOM Enquiry Form](../07-Screenshots-and-Testing/5-Enquiry%20Form.png)
 
-The Features section communicates the platform's intended value and the capabilities available through the Co-Pilot experience.
-
-It introduces the idea of combining business information, AI analysis, and automation to make operational work easier.
-
-**Screenshot 3 – Platform Features**
-
-![APEXECOM Features](../07-Screenshots-and-Testing/Our%20Features.png)
-
-*Fig 3. APEXECOM platform features.*
-
-### 4.4 Step 4 – Explore Automation Services
-
-The website presents the four main business automation services.
-
-1. Customer Queries
-2. Inventory Management
-3. Returns Management
-4. Customer Feedback and Complaints
-
-These four modules represent the core operational areas addressed by the APEXECOM project.
-
-**Screenshot 4 – Our Services**
-
-![APEXECOM Services](../07-Screenshots-and-Testing/Our%20Services.png)
-
-*Fig 4. Four core APEXECOM automation services.*
-
-### 4.5 Step 5 – Submit an Enquiry
-
-A prospective vendor can use the Contact Us section to communicate their requirements.
-
-The Enquiry Form collects:
-
-- Full name.
-- Company name.
-- Email address.
-- Phone number (optional).
-- Enquiry type.
-- Message.
-
-The enquiry type helps identify why the visitor is contacting APEXECOM. For example, a visitor may request a demonstration or express interest in a partnership.
-
-The form acts as the entry point into the automated enquiry-handling process.
-
-**Screenshot 5 – Enquiry Form**
-
-![APEXECOM Enquiry Form](../07-Screenshots-and-Testing/Enquiry%20Form.png)
-
-*Fig 5. Vendor enquiry form.*
+*Fig 4. Vendor Enquiry Form.*
 
 ---
 
-## 5. Enquiry Automation – What Happens After Form Submission?
+## 5. Enquiry Automation – Backend Workflow and Notifications
 
-One of the important integrations in APEXECOM is the automated handling of new vendor enquiries.
+### Step 6 – Enquiry Record in Notion
 
-When a visitor submits the enquiry form, the application sends the submitted information to a configured n8n webhook.
+![Notion Enquiry Record](../07-Screenshots-and-Testing/6-Notion.png)
 
-The workflow then connects Notion and Gmail to create an organized enquiry-handling process.
+*Fig 5. Vendor Enquiry Record Created in Notion.*
 
-### 5.1 Step 6 – Enquiry Details Recorded in Notion
+### Step 7 – Email Notification to Operations Team
 
-The n8n workflow creates a database page in Notion using the submitted enquiry information.
+![Operations Team Email](../07-Screenshots-and-Testing/7-New%20Enquiry%20in%20operations%20team.png)
 
-This provides a structured record of the prospective vendor's details and enquiry.
+*Fig 6. New Enquiry Notification Received by the Operations Team.*
 
-It also makes it easier for the Operations Team to review and follow up on incoming enquiries.
+### Step 8 – Welcome Email to Vendor
 
-**Screenshot 6 – Notion Enquiry Record**
+![Vendor Welcome Email](../07-Screenshots-and-Testing/8-Email%20received%20to%20vendor.png)
 
-![Notion Enquiry Record](../07-Screenshots-and-Testing/Notion.png)
+*Fig 7. Automated Welcome Email Received by the Vendor.*
 
-*Fig 6. Vendor enquiry information recorded in the Notion database.*
+### Step 9 – n8n Enquiry Automation Workflow
 
-### 5.2 Step 7 – Notification Received by the Operations Team
+![Enquiry Form n8n Workflow](../07-Screenshots-and-Testing/9-Enquiry%20Form%20n8n.png)
 
-The workflow sends an email notification to the APEXECOM Operations Team.
+*Fig 8. n8n Workflow Connecting the Enquiry Form, Notion and Gmail.*
 
-The notification informs the team that a new vendor enquiry has been received.
+---
 
-It includes the relevant submitted vendor information, allowing the team to review the request and determine the next steps.
+## 7. Vendor Gateway – Registration and Authentication
 
-**Screenshot 7 – New Enquiry Notification to Operations Team**
+### Step 10 – Vendor Registration
 
-![Operations Team Email](../07-Screenshots-and-Testing/New%20Enquiry%20in%20operations%20team.png)
+![Vendor Registration](../07-Screenshots-and-Testing/10-Registration%20page.png)
 
-*Fig 7. Automated email notification received by the APEXECOM Operations Team.*
+*Fig 9. Vendor Registration Page.*
 
-### 5.3 Step 8 – Welcome Email Received by the Vendor
+### Step 10.1 – Registration and Authentication
 
-A second Gmail notification path sends a welcome email to the prospective vendor.
+![Vendor Registration Authentication](../07-Screenshots-and-Testing/10.1-Registration_signin%20authentication.png)
 
-The email thanks the vendor for connecting with APEXECOM and introduces the opportunity to explore the platform's live demonstration.
+*Fig 10. Vendor Registration and Authentication Process.*
 
-It includes an **Explore Our Live Demo** link.
+### Step 11 – Vendor Sign-In
 
-This creates a connected experience between the enquiry form and the demonstration environment.
+![Vendor Sign In](../07-Screenshots-and-Testing/11-Signin%20Page.png)
 
-**Screenshot 8 – Vendor Welcome Email**
+*Fig 11. Vendor Sign-In Page.*
 
-![Vendor Welcome Email](../07-Screenshots-and-Testing/Email%20received%20to%20vendor.png)
+---
 
-*Fig 8. Automated welcome email sent to the prospective vendor.*
+## 8. Entering the APEXECOM Co-Pilot
 
-### 5.4 Step 9 – n8n Enquiry Automation Workflow
+### Step 12 – Access the Co-Pilot
 
-The complete enquiry-handling process is orchestrated through n8n.
+![APEXECOM Co-Pilot Access](../07-Screenshots-and-Testing/12-getinsideourCopilotpage.png)
 
-The demonstrated workflow follows this structure:
+*Fig 12. Entering the APEXECOM Co-Pilot.*
 
-**Webhook → Create Database Page in Notion → Gmail Notifications**
+---
 
-The Notion creation step branches into two email notification paths:
+## 9. Main Co-Pilot Dashboard
 
-- Admin notification to the Operations Team.
-- Welcome email to the prospective vendor.
+### Step 13 – APEXECOM Main Dashboard
 
-**Screenshot 9 – Enquiry Form n8n Workflow**
+![APEXECOM Main Dashboard](../07-Screenshots-and-Testing/13-Dashboard.png)
 
-![Enquiry Form n8n Workflow](../07-Screenshots-and-Testing/Enquiry%20Form%20n8n.png)
-
-*Fig 9. n8n orchestration for vendor enquiry processing and email notifications.*
-
-### 5.5 Enquiry Automation Flow
+*Fig 13. Centralized APEXECOM Business Dashboard.*### 5.5 Enquiry Automation Flow
 
 ```text
              PROSPECTIVE VENDOR
