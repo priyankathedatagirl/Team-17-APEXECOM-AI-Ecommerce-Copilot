@@ -286,15 +286,18 @@ Detailed node configurations, statistical formulas, JavaScript logic, Gemini pro
 
 ---
 
-## 13. n8n Workflow JSON Downloads
+## 13. n8n Workflow – Screenshots & JSON Downloads
 
-The following JSON files contain the n8n workflow exports supporting the Returns Pattern Analysis implementation.
+The following section provides access to the technical implementation of this use case, including n8n workflow orchestration screenshots and downloadable workflow JSON exports.
 
-1. [Download Return Pattern Analyzer Workflow](../../07-Screenshots-and-Testing/Return-Analysis/Return%20Pattern%20Analyzer.json)
+### Workflow Screenshots
 
-2. [Download Return Pattern Supabase Workflow](../../07-Screenshots-and-Testing/Return-Analysis/Return%20Pattern_Supabase.json)
+[View n8n Workflow Screenshots](../../06-n8n-Workflow-Exports/Return-Analysis/)
 
-3. [Download Returns Workflow – 2 November 2026](../../07-Screenshots-and-Testing/Return-Analysis/Returns_2.11.26.json)
+### Download n8n Workflow JSON
+
+[View and Download Customer Queries Workflow JSON](../../06-n8n-Workflow-Exports/Return-Analysis/)
+
 
 ## Conclusion
 
@@ -303,3 +306,5 @@ Returns Pattern Analysis helps e-commerce vendors move beyond reviewing individu
 By combining Supabase data retrieval, n8n workflow orchestration, statistical processing, Gemini AI, and the Lovable Return Intelligence Dashboard, APEXECOM provides a structured way to understand why products are being returned and which areas may need further investigation.
 
 The objective is to turn return records into useful business insights that support better product decisions, operational improvements, and customer experience.
+
+
